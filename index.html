@@ -1,0 +1,2866 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="meta-title">Meadowbrook Paediatrics | Gentle, Unhurried Care for Every Chapter of Childhood</title>
+  <meta id="meta-description" name="description" content="Independent private paediatric clinic offering newborn care, well-child visits, vaccinations, growth & development tracking, and compassionate family-centered medicine." />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:title" content="Meadowbrook Paediatrics — Modern Private Paediatric Care" />
+  <meta property="og:description" content="Thoughtful, unhurried paediatric medicine from newborn milestones through adolescence, paired with child-friendly experiences." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Fraunces (Editorial Display Serif) & Plus Jakarta Sans (Clean Medical Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Configuration & Brand Design Tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: 'var(--color-bg, #FAF8F5)',
+            sand: 'var(--color-surface, #F2ECE4)',
+            sage: {
+              DEFAULT: 'var(--color-primary, #3D6B5E)',
+              dark: 'var(--color-primary-dark, #2B4D43)',
+              soft: 'var(--color-primary-soft, #EBF2EF)',
+            },
+            terracotta: {
+              DEFAULT: 'var(--color-accent, #D96B4F)',
+              dark: '#B8543B',
+              soft: '#FBECE8',
+            },
+            forest: 'var(--color-ink, #1A2824)',
+            slateMuted: '#54635E',
+            gold: '#C59B5F',
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          boxShadow: {
+            editorial: '0 20px 50px -15px rgba(26, 40, 36, 0.08)',
+            card: '0 10px 30px -10px rgba(26, 40, 36, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Structured Data (Dynamically Hydrated from CLINIC_CONFIG) -->
+  <script id="clinic-schema" type="application/ld+json">{}</script>
+
+  <style>
+    :root {
+      --color-bg: #FAF8F5;
+      --color-surface: #F2ECE4;
+      --color-primary: #3D6B5E;
+      --color-primary-dark: #2B4D43;
+      --color-primary-soft: #EBF2EF;
+      --color-accent: #D96B4F;
+      --color-ink: #1A2824;
+    }
+
+    html {
+      background-color: var(--color-bg);
+      color: var(--color-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-editorial {
+      font-family: 'Fraunces', Georgia, serif;
+      font-variation-settings: "SOFT" 50, "WONK" 0;
+    }
+
+    /* Hairline Editorial Borders */
+    .hairline {
+      border-color: rgba(26, 40, 36, 0.11);
+    }
+
+    /* Subtle Organic Animations */
+    @keyframes gentleBreathe {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-4px) scale(1.015); }
+    }
+
+    @keyframes blinkEyes {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.08); }
+    }
+
+    @keyframes hopBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      30% { transform: translateY(-16px) rotate(-3deg); }
+      60% { transform: translateY(-5px) rotate(2deg); }
+    }
+
+    @keyframes waveArm {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-18deg); }
+      50% { transform: rotate(10deg); }
+      75% { transform: rotate(-14deg); }
+    }
+
+    @keyframes pulseHeartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.22); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.16); }
+      70% { transform: scale(1); }
+    }
+
+    .animate-breathe {
+      animation: gentleBreathe 4.2s ease-in-out infinite;
+    }
+
+    .animate-blink {
+      transform-origin: center;
+      animation: blinkEyes 5s infinite;
+    }
+
+    .animate-hop {
+      animation: hopBounce 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .animate-wave {
+      transform-origin: 75% 75%;
+      animation: waveArm 0.85s ease-in-out;
+    }
+
+    .animate-heartbeat {
+      animation: pulseHeartbeat 1.15s ease-in-out infinite;
+    }
+
+    /* Scroll Reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Respect Reduced Motion Preferences */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* Custom Focus Ring for Accessibility */
+    :focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 3px;
+    }
+
+    /* Custom Scrollbar for Drawers */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C9C3B8;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-forest selection:bg-sage-soft selection:text-sage-dark">
+
+  <!-- Skip to Main Content (Accessibility) -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-forest focus:text-alabaster focus:px-4 focus:py-2.5 focus:rounded-full focus:text-sm focus:font-medium">
+    Skip to main content
+  </a>
+
+  <!-- ===================================================================== -->
+  <!-- TOP EDITORIAL ANNOUNCEMENT BAR (Configurable)                         -->
+  <!-- ===================================================================== -->
+  <div class="bg-forest text-alabaster/90 text-xs sm:text-sm py-2.5 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <p class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-terracotta"></span>
+        <span data-config="announcementText">Now welcoming newborn &amp; new family registrations — Same-day sick visit slots reserved daily.</span>
+      </p>
+      <div class="flex items-center gap-4 text-xs">
+        <a href="tel:+15550192834" data-config-href="phoneHref" class="hover:text-white underline underline-offset-4 transition">
+          Call Clinic: <span data-config="phone">(555) 019-2834</span>
+        </a>
+        <span class="hidden sm:inline text-white/30">|</span>
+        <button type="button" onclick="openFirstVisitModal()" class="hidden sm:inline-flex items-center gap-1 text-amber-200 hover:text-white font-medium transition">
+          <span>Kids: Take the First Visit Tour</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY LUXURY NAVIGATION                                              -->
+  <!-- ===================================================================== -->
+  <header id="site-header" class="sticky top-0 z-40 bg-alabaster/92 backdrop-blur-md border-b hairline transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Mark & Clinic Name -->
+        <a href="#home" class="flex items-center gap-3 group" aria-label="Clinic Home">
+          <div id="brand-logo-container" class="w-11 h-11 rounded-2xl bg-sage text-alabaster flex items-center justify-center shadow-sm group-hover:bg-sage-dark transition-colors">
+            <!-- Custom Botanical / Paediatric Emblem SVG -->
+            <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M16 27C16 27 6 20.5 6 12.5C6 8.9 8.9 6 12.5 6C14.5 6 16 7.1 16 7.1C16 7.1 17.5 6 19.5 6C23.1 6 26 8.9 26 12.5C26 20.5 16 27 16 27Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M16 11V19M12 15H20" stroke="#F6C89F" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span data-config="clinicName" class="block font-editorial text-lg sm:text-xl font-medium tracking-tight text-forest leading-none">
+              Meadowbrook Paediatrics
+            </span>
+            <span data-config="clinicTagline" class="block text-[11px] uppercase tracking-[0.14em] text-slateMuted mt-1">
+              Private Children's Medicine
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-7 text-sm font-medium text-forest/85">
+          <a href="#home" class="hover:text-sage transition-colors py-1">Home</a>
+          <a href="#about" class="hover:text-sage transition-colors py-1">About</a>
+          <a href="#doctor" class="hover:text-sage transition-colors py-1">Our Doctor</a>
+          <a href="#services" class="hover:text-sage transition-colors py-1">Services</a>
+          <a href="#approach" class="hover:text-sage transition-colors py-1">Our Approach</a>
+          <a href="#kids-corner" class="inline-flex items-center gap-1.5 text-terracotta-dark hover:text-terracotta transition-colors py-1">
+            <span>Kids' Corner</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+          </a>
+          <a href="#faqs" class="hover:text-sage transition-colors py-1">FAQs</a>
+          <a href="#contact" class="hover:text-sage transition-colors py-1">Contact</a>
+        </nav>
+
+        <!-- Primary Action & Mobile Drawer Trigger -->
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            onclick="openBookingModal()"
+            class="inline-flex items-center gap-2 bg-sage hover:bg-sage-dark text-alabaster text-sm font-semibold px-5 py-3 rounded-full shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0"
+          >
+            <span>Book Appointment</span>
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+            aria-label="Open navigation menu"
+            onclick="toggleMobileMenu(true)"
+            class="xl:hidden p-3 rounded-full border hairline bg-white/70 hover:bg-sand text-forest transition"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MOBILE NAVIGATION DRAWER                                              -->
+  <!-- ===================================================================== -->
+  <div id="mobile-nav-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="fixed inset-0 bg-forest/40 backdrop-blur-xs transition-opacity" onclick="toggleMobileMenu(false)"></div>
+    <div class="fixed inset-y-0 right-0 w-full max-w-sm bg-alabaster shadow-2xl border-l hairline flex flex-col justify-between p-6 overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-6 border-b hairline">
+          <span data-config="clinicName" class="font-editorial text-lg font-medium text-forest">Meadowbrook Paediatrics</span>
+          <button
+            type="button"
+            aria-label="Close navigation menu"
+            onclick="toggleMobileMenu(false)"
+            class="p-2.5 rounded-full border hairline hover:bg-sand text-forest transition"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="mt-6 flex flex-col gap-1.5 text-base font-medium">
+          <a href="#home" onclick="toggleMobileMenu(false)" class="px-4 py-3 rounded-2xl hover:bg-sand transition">Home</a>
+          <a href="#about" onclick="toggleMobileMenu(false)" class="px-4 py-3 rounded-2xl hover:bg-sand transition">About the Practice</a>
+          <a href="#doctor" onclick="toggleMobileMenu(false)" class="px-4 py-3 rounded-2xl hover:bg-sand transition">Our Doctor</a>
+          <a href="#services" onclick="toggleMobileMenu(false)" class="px-4 py-3 rounded-2xl hover:bg-sand transition">Medical Services</a>
+          <a href="#approach" onclick="toggleMobileMenu(false)" class="px-4 py-3 rounded-2xl hover:bg-sand transition">Our Approach</a>
+          <a href="#kids-corner" onclick="toggleMobileMenu(false)" class="px-4 py-3 rounded-2xl bg-terracotta-soft text-terracotta-dark font-semibold flex items-center justify-between">
+            <span>Kids' Corner &amp; Woodland Friends</span>
+            <span>&#10024;</span>
+          </a>
+          <a href="#first-visit" onclick="toggleMobileMenu(false)" class="px-4 py-3 rounded-2xl hover:bg-sand transition">My First Doctor Visit Tour</a>
+          <a href="#resources" onclick="toggleMobileMenu(false)" class="px-4 py-3 rounded-2xl hover:bg-sand transition">Parent Resources</a>
+          <a href="#faqs" onclick="toggleMobileMenu(false)" class="px-4 py-3 rounded-2xl hover:bg-sand transition">FAQs</a>
+          <a href="#contact" onclick="toggleMobileMenu(false)" class="px-4 py-3 rounded-2xl hover:bg-sand transition">Contact &amp; Location</a>
+        </nav>
+      </div>
+
+      <div class="pt-6 border-t hairline space-y-3 mt-6">
+        <button
+          type="button"
+          onclick="toggleMobileMenu(false); openBookingModal();"
+          class="w-full py-3.5 px-5 rounded-full bg-sage text-alabaster font-semibold text-sm shadow-sm hover:bg-sage-dark transition"
+        >
+          Request an Appointment
+        </button>
+        <p class="text-xs text-center text-slateMuted">
+          Clinic Line: <a href="tel:+15550192834" data-config-href="phoneHref" class="font-semibold text-forest underline"><span data-config="phone">(555) 019-2834</span></a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT                                                          -->
+  <!-- ===================================================================== -->
+  <main id="main-content">
+
+    <!-- =================================================================== -->
+    <!-- 1. HERO SECTION (5-Second Value Clarity & Editorial Luxury)         -->
+    <!-- =================================================================== -->
+    <section id="home" class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 overflow-hidden">
+      <!-- Subtle Architectural Warm Arch Backdrop -->
+      <div aria-hidden="true" class="pointer-events-none absolute top-0 right-0 w-full lg:w-1/2 h-full bg-sand/55 rounded-bl-[4rem] -z-10"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Left Editorial Column (7 cols) -->
+          <div class="lg:col-span-7 space-y-7">
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-sage-soft border border-sage/20 text-sage-dark text-xs sm:text-sm font-medium">
+              <span class="w-2 h-2 rounded-full bg-sage"></span>
+              <span data-config="heroEyebrow">Independent Paediatric Medicine &bull; Newborn to 18 Years</span>
+            </div>
+
+            <h1 data-config="heroHeadline" class="font-editorial text-4xl sm:text-5xl lg:text-[3.65rem] font-normal text-forest leading-[1.09] tracking-tight">
+              Gentle, unhurried medicine for every chapter of childhood.
+            </h1>
+
+            <p data-config="heroSubheadline" class="text-base sm:text-lg text-slateMuted max-w-2xl leading-relaxed">
+              We combine evidence-based paediatric care with unhurried consultations and a calm, child-centered sanctuary—so parents feel heard and children genuinely enjoy visiting their doctor.
+            </p>
+
+            <!-- Primary & Secondary CTA Row -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+              <button
+                type="button"
+                onclick="openBookingModal()"
+                class="inline-flex items-center justify-center gap-2.5 bg-sage hover:bg-sage-dark text-alabaster font-semibold text-base px-7 py-4 rounded-full shadow-editorial transition-all duration-200 hover:-translate-y-0.5"
+              >
+                <span>Request an Appointment</span>
+                <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+
+              <a
+                href="#services"
+                class="inline-flex items-center justify-center gap-2 bg-white hover:bg-sand text-forest border hairline font-semibold text-base px-7 py-4 rounded-full transition-colors"
+              >
+                <span>Explore Medical Services</span>
+              </a>
+            </div>
+
+            <!-- Interactive Kids Entry Pill -->
+            <div class="pt-1">
+              <button
+                type="button"
+                onclick="openFirstVisitModal()"
+                class="group inline-flex items-center gap-3 text-sm text-forest/85 hover:text-terracotta-dark transition-colors text-left"
+              >
+                <span class="w-9 h-9 rounded-full bg-terracotta-soft text-terracotta-dark flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.3l-4.8 2.6.9-5.4-3.9-3.8 5.4-.8L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>
+                  <strong class="font-semibold underline decoration-terracotta/50 underline-offset-4">Bringing a nervous little one?</strong>
+                  <span class="block sm:inline text-slateMuted"> Launch our interactive <em>"My First Doctor Visit"</em> storybook &rarr;</span>
+                </span>
+              </button>
+            </div>
+
+            <!-- Trust Indicators Strip (Configurable Placeholders) -->
+            <div class="pt-6 border-t hairline grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-xl bg-sage-soft text-sage flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2l2.5 5 5.5.8-4 3.9.9 5.5L10 14.6 5.1 17.2l.9-5.5-4-3.9 5.5-.8L10 2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                </div>
+                <div>
+                  <p data-config="trust1Title" class="text-sm font-semibold text-forest">Unhurried Visits</p>
+                  <p data-config="trust1Sub" class="text-xs text-slateMuted">Dedicated time for every parent question</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-xl bg-sage-soft text-sage flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm0-11v3.5l2.5 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                </div>
+                <div>
+                  <p data-config="trust2Title" class="text-sm font-semibold text-forest">Same-Day Sick Care</p>
+                  <p data-config="trust2Sub" class="text-xs text-slateMuted">Reserved acute slots for urgent needs</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-xl bg-sage-soft text-sage flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 6.5L8 15l-4.5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div>
+                  <p data-config="trust3Title" class="text-sm font-semibold text-forest">Direct Physician Continuity</p>
+                  <p data-config="trust3Sub" class="text-xs text-slateMuted">Consistent care from a doctor who knows you</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Editorial Visual Composition (5 cols) -->
+          <div class="lg:col-span-5">
+            <div class="relative mx-auto max-w-md lg:max-w-none">
+              <!-- Main Arched Editorial Illustration & Warm Sanctuary Card -->
+              <div class="relative rounded-t-[11rem] rounded-b-[2.25rem] bg-[#E6EFEA] border hairline p-6 sm:p-8 shadow-editorial overflow-hidden">
+                <!-- Custom Bespoke Editorial Illustration: Warm Sunlit Paediatric Sanctuary + Woodland Friends Peek -->
+                <svg viewBox="0 0 440 470" class="w-full h-auto rounded-t-[9.5rem] rounded-b-2xl bg-[#FAF6F0]" role="img" aria-label="Warm sunlit paediatric examination room illustration with Barnaby Bear and Pip the Bunny">
+                  <!-- Soft Sunlit Window & Botanical Backdrop -->
+                  <rect width="440" height="470" fill="#FAF6F0"/>
+                  <circle cx="320" cy="115" r="78" fill="#F4E3C8" opacity="0.75"/>
+                  <path d="M35 470V210C35 120 110 55 220 55C330 55 405 120 405 210V470H35Z" fill="#EBF2EF"/>
+
+                  <!-- Delicate Botanical Leaves -->
+                  <g opacity="0.65" fill="#7EA396">
+                    <ellipse cx="88" cy="195" rx="14" ry="28" transform="rotate(-28 88 195)"/>
+                    <ellipse cx="70" cy="235" rx="12" ry="24" transform="rotate(-48 70 235)"/>
+                    <ellipse cx="110" cy="232" rx="11" ry="22" transform="rotate(18 110 232)"/>
+                    <path d="M92 175Q88 245 96 310" stroke="#4D786B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                  </g>
+
+                  <!-- Warm Wooden Exam Bench -->
+                  <rect x="65" y="335" width="310" height="22" rx="11" fill="#D5B895"/>
+                  <rect x="92" y="357" width="16" height="95" rx="6" fill="#B89772"/>
+                  <rect x="332" y="357" width="16" height="95" rx="6" fill="#B89772"/>
+                  <!-- Soft Linen Cushion -->
+                  <rect x="78" y="317" width="284" height="22" rx="11" fill="#FFFFFF" stroke="#DFD7CC" stroke-width="2"/>
+
+                  <!-- Barnaby Bear Sitting Warmly on the Bench -->
+                  <g class="animate-breathe">
+                    <!-- Ears -->
+                    <circle cx="152" cy="175" r="22" fill="#9E6B47"/>
+                    <circle cx="152" cy="175" r="11" fill="#C99974"/>
+                    <circle cx="228" cy="175" r="22" fill="#9E6B47"/>
+                    <circle cx="228" cy="175" r="11" fill="#C99974"/>
+                    <!-- Body -->
+                    <ellipse cx="190" cy="272" rx="54" ry="52" fill="#9E6B47"/>
+                    <ellipse cx="190" cy="276" rx="34" ry="35" fill="#D8B392"/>
+                    <!-- Head -->
+                    <circle cx="190" cy="202" r="46" fill="#9E6B47"/>
+                    <!-- Muzzle -->
+                    <ellipse cx="190" cy="214" rx="22" ry="17" fill="#E8CEB5"/>
+                    <ellipse cx="190" cy="207" rx="8" ry="5.5" fill="#3B281E"/>
+                    <path d="M182 218Q190 225 198 218" stroke="#3B281E" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                    <!-- Eyes -->
+                    <g class="animate-blink">
+                      <circle cx="174" cy="194" r="4.2" fill="#231914"/>
+                      <circle cx="206" cy="194" r="4.2" fill="#231914"/>
+                      <circle cx="175.5" cy="192.5" r="1.4" fill="#FFFFFF"/>
+                      <circle cx="207.5" cy="192.5" r="1.4" fill="#FFFFFF"/>
+                    </g>
+                    <!-- Rosy Cheeks -->
+                    <circle cx="163" cy="207" r="6.5" fill="#E58B78" opacity="0.5"/>
+                    <circle cx="217" cy="207" r="6.5" fill="#E58B78" opacity="0.5"/>
+                    <!-- Friendly Stethoscope around Barnaby's neck -->
+                    <path d="M162 238C162 268 218 268 218 238" stroke="#3D6B5E" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                    <path d="M190 261V282" stroke="#3D6B5E" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="190" cy="287" r="9" fill="#C59B5F" stroke="#FFFFFF" stroke-width="2"/>
+                  </g>
+
+                  <!-- Pip the Bunny Peeking Cheerfully beside Barnaby -->
+                  <g class="animate-breathe" style="animation-delay: 1.1s;">
+                    <!-- Long Bunny Ears -->
+                    <ellipse cx="282" cy="182" rx="11" ry="36" transform="rotate(-10 282 182)" fill="#F3ECE3" stroke="#D9CFC2" stroke-width="2"/>
+                    <ellipse cx="282" cy="184" rx="5.5" ry="25" transform="rotate(-10 282 184)" fill="#F2B8AD"/>
+                    <ellipse cx="312" cy="184" rx="11" ry="36" transform="rotate(12 312 184)" fill="#F3ECE3" stroke="#D9CFC2" stroke-width="2"/>
+                    <ellipse cx="312" cy="186" rx="5.5" ry="25" transform="rotate(12 312 186)" fill="#F2B8AD"/>
+                    <!-- Bunny Body & Head -->
+                    <ellipse cx="296" cy="285" rx="34" ry="36" fill="#F3ECE3" stroke="#D9CFC2" stroke-width="2"/>
+                    <circle cx="296" cy="234" r="32" fill="#F3ECE3" stroke="#D9CFC2" stroke-width="2"/>
+                    <!-- Bunny Face -->
+                    <circle cx="285" cy="229" r="3.5" fill="#2B2623"/>
+                    <circle cx="307" cy="229" r="3.5" fill="#2B2623"/>
+                    <polygon points="296,236 291,241 301,241" fill="#E68A7C"/>
+                    <path d="M290 245Q296 250 302 245" stroke="#2B2623" stroke-width="2" stroke-linecap="round" fill="none"/>
+                    <circle cx="277" cy="238" r="5" fill="#F2B8AD" opacity="0.65"/>
+                    <circle cx="315" cy="238" r="5" fill="#F2B8AD" opacity="0.65"/>
+                  </g>
+
+                  <!-- Decorative Gold Stars -->
+                  <path d="M125 112L128 120L136 123L128 126L125 134L122 126L114 123L122 120Z" fill="#C59B5F"/>
+                  <path d="M342 152L344 157L349 159L344 161L342 166L340 161L335 159L340 157Z" fill="#D96B4F"/>
+                </svg>
+
+                <!-- Floating Editorial Badge -->
+                <div class="mt-4 flex items-center justify-between gap-3 bg-white/95 backdrop-blur-xs border hairline rounded-2xl px-4 py-3">
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-sage">Child-First Environment</p>
+                    <p class="text-xs sm:text-sm text-forest/85">Meet Barnaby, Pip, Ollie &amp; Tilly in our Kids' Corner</p>
+                  </div>
+                  <a href="#kids-corner" class="shrink-0 px-3.5 py-2 rounded-full bg-terracotta text-white text-xs font-semibold hover:bg-terracotta-dark transition">
+                    Play &amp; Explore
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. ABOUT THE PRACTICE & OUR APPROACH (Editorial Split + 4 Pillars)  -->
+    <!-- =================================================================== -->
+    <section id="about" class="py-20 sm:py-28 border-t hairline bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-5 space-y-5">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-sage">About Our Practice</p>
+            <h2 class="font-editorial text-3xl sm:text-4xl text-forest leading-tight">
+              Paediatric care designed around calm, trust, and continuity.
+            </h2>
+          </div>
+
+          <div class="lg:col-span-7 space-y-6 text-base sm:text-lg text-slateMuted leading-relaxed">
+            <p>
+              <strong data-config="clinicName" class="font-semibold text-forest">Meadowbrook Paediatrics</strong> was founded on a simple conviction: families deserve a medical home where appointments never feel rushed, questions are welcomed without judgment, and children feel genuinely safe.
+            </p>
+            <p>
+              From your baby's very first week home through school milestones and teenage transitions, we partner closely with parents—combining current clinical evidence with practical, compassionate guidance tailored to your family's daily life.
+            </p>
+          </div>
+        </div>
+
+        <!-- Our Approach: 4 Architectural Pillars -->
+        <div id="approach" class="mt-16 pt-16 border-t hairline">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta-dark">Our Clinical Approach</p>
+              <h3 class="font-editorial text-2xl sm:text-3xl text-forest mt-2">Four principles guiding every consultation</h3>
+            </div>
+            <p class="text-sm text-slateMuted max-w-md">Thoughtful systems built so every family receives consistent, attentive medical partnership.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <article class="p-7 rounded-3xl bg-alabaster border hairline flex flex-col justify-between">
+              <div>
+                <span class="font-editorial text-2xl text-sage">01</span>
+                <h4 class="font-editorial text-xl text-forest mt-4 mb-2.5">Unhurried Listening</h4>
+                <p class="text-sm text-slateMuted leading-relaxed">
+                  We schedule generous appointment windows so you never feel hurried through your list of parenting or health questions.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t hairline text-xs font-medium text-sage">Dedicated 1-on-1 time</div>
+            </article>
+
+            <article class="p-7 rounded-3xl bg-alabaster border hairline flex flex-col justify-between">
+              <div>
+                <span class="font-editorial text-2xl text-terracotta">02</span>
+                <h4 class="font-editorial text-xl text-forest mt-4 mb-2.5">Child-Led Comfort</h4>
+                <p class="text-sm text-slateMuted leading-relaxed">
+                  Exams happen at your child's pace—whether on a parent's lap, beside a favourite plush toy, or with our Woodland Friends.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t hairline text-xs font-medium text-terracotta-dark">Low-anxiety environment</div>
+            </article>
+
+            <article class="p-7 rounded-3xl bg-alabaster border hairline flex flex-col justify-between">
+              <div>
+                <span class="font-editorial text-2xl text-sage">03</span>
+                <h4 class="font-editorial text-xl text-forest mt-4 mb-2.5">Evidence-Based Clarity</h4>
+                <p class="text-sm text-slateMuted leading-relaxed">
+                  Clear, transparent explanations grounded in peer-reviewed paediatric guidelines—helping you make informed decisions with confidence.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t hairline text-xs font-medium text-sage">Transparent clinical guidance</div>
+            </article>
+
+            <article class="p-7 rounded-3xl bg-alabaster border hairline flex flex-col justify-between">
+              <div>
+                <span class="font-editorial text-2xl text-gold">04</span>
+                <h4 class="font-editorial text-xl text-forest mt-4 mb-2.5">Accessible Continuity</h4>
+                <p class="text-sm text-slateMuted leading-relaxed">
+                  Streamlined booking, same-day sick visit availability, and clear follow-up summaries so you always know the next step.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t hairline text-xs font-medium text-forest/80">Seamless family support</div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. OUR DOCTOR PROFILE (Configurable Placeholders, Zero Fabrication) -->
+    <!-- =================================================================== -->
+    <section id="doctor" class="py-20 sm:py-28 border-t hairline bg-alabaster">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-section">
+        <div class="bg-white rounded-[2.5rem] border hairline p-6 sm:p-10 lg:p-14 shadow-card">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+            <!-- Doctor Portrait Column (5 cols) -->
+            <div class="lg:col-span-5">
+              <div class="relative rounded-[2rem] overflow-hidden bg-sand border hairline aspect-[4/5] flex items-center justify-center">
+                <!-- Optional Real Image Swappable via CLINIC_CONFIG.doctorPhoto -->
+                <img
+                  id="doctor-photo-img"
+                  src=""
+                  alt="Lead Paediatrician Portrait"
+                  class="hidden w-full h-full object-cover"
+                  onerror="this.classList.add('hidden'); document.getElementById('doctor-portrait-placeholder').classList.remove('hidden');"
+                />
+                <!-- Refined Editorial Portrait Placeholder (Shown until clinic uploads photo) -->
+                <div id="doctor-portrait-placeholder" class="w-full h-full flex flex-col items-center justify-between p-8 text-center bg-gradient-to-b from-[#EBF2EF] to-[#F2ECE4]">
+                  <span class="inline-block px-3 py-1 rounded-full bg-white/85 border hairline text-[11px] font-medium text-slateMuted">
+                    Configurable Physician Portrait
+                  </span>
+                  <svg class="w-44 h-44 text-sage/75" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+                    <circle cx="90" cy="64" r="32" fill="#D5E3DD" stroke="#3D6B5E" stroke-width="2"/>
+                    <path d="M36 160C36 128 60 108 90 108C120 108 144 128 144 160" fill="#D5E3DD" stroke="#3D6B5E" stroke-width="2" stroke-linecap="round"/>
+                    <!-- Stethoscope Icon -->
+                    <path d="M68 118C68 140 112 140 112 118" stroke="#D96B4F" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="90" cy="144" r="6" fill="#D96B4F"/>
+                  </svg>
+                  <p class="text-xs text-slateMuted max-w-xs">
+                    Replace with your clinic's lead paediatrician photography in <code class="text-forest font-mono">CLINIC_CONFIG.doctorPhoto</code>.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Doctor Credentials & Philosophy (7 cols) -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-soft text-sage-dark text-xs font-semibold uppercase tracking-wider">
+                Lead Paediatrician
+              </div>
+
+              <div>
+                <h2 data-config="doctorName" class="font-editorial text-3xl sm:text-4xl text-forest">
+                  Dr. [First Last], MD, FAAP
+                </h2>
+                <p data-config="doctorQualifications" class="text-sm sm:text-base font-medium text-sage mt-1.5">
+                  [Board-Certified Paediatrician &bull; Medical School &amp; Residency Credentials Placeholder]
+                </p>
+              </div>
+
+              <!-- Quick Facts Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4 border-y hairline">
+                <div>
+                  <span class="block text-xs uppercase tracking-wider text-slateMuted">Clinical Experience</span>
+                  <span data-config="doctorExperience" class="text-sm font-semibold text-forest mt-0.5 block">
+                    [X+ Years in Primary Paediatric Care — Editable]
+                  </span>
+                </div>
+                <div>
+                  <span class="block text-xs uppercase tracking-wider text-slateMuted">Areas of Focus</span>
+                  <span data-config="doctorSpecializations" class="text-sm font-semibold text-forest mt-0.5 block">
+                    Newborn Care, Developmental Paediatrics &amp; Preventive Health
+                  </span>
+                </div>
+              </div>
+
+              <div class="space-y-4 text-slateMuted leading-relaxed text-sm sm:text-base">
+                <p data-config="doctorBio">
+                  "Every child arrives with their own temperament, curiosity, and pace. My role as your paediatrician is not simply to examine symptoms, but to listen deeply to parents, build a warm rapport with your child, and offer steady, evidence-based guidance through every milestone."
+                </p>
+                <p data-config="doctorPhilosophy" class="text-sm text-forest/80 bg-alabaster p-4 rounded-2xl border hairline">
+                  <strong class="font-semibold text-forest">Care Philosophy:</strong> Calm communication, gentle examinations, and collaborative care plans designed around your child's comfort and long-term wellbeing.
+                </p>
+              </div>
+
+              <div class="pt-2 flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onclick="openBookingModal('New Patient Meet & Greet')"
+                  class="inline-flex items-center gap-2 bg-sage hover:bg-sage-dark text-alabaster text-sm font-semibold px-6 py-3.5 rounded-full transition"
+                >
+                  <span>Schedule a Meet &amp; Greet</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+                <a href="#services" class="text-sm font-semibold text-forest hover:text-sage underline underline-offset-4">
+                  View Clinical Services
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. MEDICAL SERVICES (All 8 Required Services + Direct Booking)      -->
+    <!-- =================================================================== -->
+    <section id="services" class="py-20 sm:py-28 border-t hairline bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-section">
+        <div class="max-w-3xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-sage">Comprehensive Paediatric Services</p>
+          <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[2.75rem] text-forest mt-2 leading-tight">
+            Thoughtful care from first breaths through young adulthood.
+          </h2>
+          <p class="text-base text-slateMuted mt-4 leading-relaxed">
+            Explore our core clinical services below. Select any service to see what to expect during your visit or request an appointment tailored to your child's stage.
+          </p>
+        </div>
+
+        <!-- Age / Category Filter Pills -->
+        <div role="tablist" aria-label="Filter medical services" class="mt-8 flex flex-wrap gap-2">
+          <button type="button" onclick="filterServices('all')" data-filter="all" class="service-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-forest text-alabaster transition">
+            All 8 Services
+          </button>
+          <button type="button" onclick="filterServices('early')" data-filter="early" class="service-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-alabaster text-forest border hairline hover:bg-sand transition">
+            Newborn &amp; Early Years
+          </button>
+          <button type="button" onclick="filterServices('preventive')" data-filter="preventive" class="service-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-alabaster text-forest border hairline hover:bg-sand transition">
+            Preventive &amp; Growth
+          </button>
+          <button type="button" onclick="filterServices('acute')" data-filter="acute" class="service-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-alabaster text-forest border hairline hover:bg-sand transition">
+            Same-Day &amp; Lifestyle
+          </button>
+        </div>
+
+        <!-- Services Grid (Hydrated via JS from CLINIC_CONFIG.services) -->
+        <div id="services-grid" class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Populated dynamically with all 8 comprehensive services -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. INTERACTIVE ANIMAL WORLD & KIDS' CORNER (Signature Feature 1)    -->
+    <!-- =================================================================== -->
+    <section id="kids-corner" class="py-20 sm:py-28 border-t hairline bg-[#F4EFE6] relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-section">
+        <!-- Header & Sound Controls -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-terracotta-soft text-terracotta-dark text-xs font-semibold uppercase tracking-wider">
+              <span>Kids' Corner &bull; Interactive Woodland Friends</span>
+            </div>
+            <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[2.75rem] text-forest mt-3 leading-tight">
+              Say hello to the friendly helpers waiting at our clinic.
+            </h2>
+            <p class="text-base text-slateMuted mt-3 leading-relaxed">
+              Tap or click on <strong class="text-forest">Barnaby Bear</strong>, <strong class="text-forest">Pip the Bunny</strong>, <strong class="text-forest">Ollie Owl</strong>, and <strong class="text-forest">Tilly Turtle</strong> to see them wave, hop, and share gentle tips for a happy check-up!
+            </p>
+          </div>
+
+          <!-- User-Controlled Gentle Sound & Explorer Progress -->
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="px-4 py-2.5 rounded-full bg-white border hairline text-xs font-semibold text-forest flex items-center gap-2">
+              <span>Friends Met:</span>
+              <span id="friends-met-count" class="px-2 py-0.5 rounded-full bg-sage-soft text-sage-dark">0 / 4</span>
+            </div>
+
+            <button
+              id="sound-toggle-btn"
+              type="button"
+              aria-pressed="false"
+              onclick="toggleSoundEffects()"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white hover:bg-sand border hairline text-xs font-semibold text-forest transition"
+            >
+              <span id="sound-icon" aria-hidden="true">&#128263;</span>
+              <span id="sound-label">Gentle Sounds: Off</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Interactive Woodland Characters Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <!-- 1. BARNABY BEAR -->
+          <article
+            id="card-barnaby"
+            class="group bg-white rounded-[2rem] border hairline p-6 flex flex-col justify-between shadow-card hover:shadow-editorial transition-all duration-300"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-[#8C5835] bg-[#F7ECE4] px-3 py-1 rounded-full">
+                  Heartbeat Helper
+                </span>
+                <span id="badge-barnaby" class="hidden text-xs font-bold text-sage" title="Friend Met!">&#10003; Met</span>
+              </div>
+
+              <!-- Interactive SVG Character -->
+              <button
+                type="button"
+                onclick="interactWithMascot('barnaby')"
+                aria-label="Interact with Barnaby Bear"
+                class="w-full mt-4 rounded-2xl bg-[#FAF5EF] p-4 flex flex-col items-center cursor-pointer focus:outline-none"
+              >
+                <svg id="svg-barnaby" class="w-40 h-40 animate-breathe transition-transform duration-300 group-hover:scale-105" viewBox="0 0 180 180" fill="none">
+                  <!-- Ears -->
+                  <circle cx="52" cy="48" r="20" fill="#9E6B47"/>
+                  <circle cx="52" cy="48" r="10" fill="#D5A886"/>
+                  <circle cx="128" cy="48" r="20" fill="#9E6B47"/>
+                  <circle cx="128" cy="48" r="10" fill="#D5A886"/>
+                  <!-- Body -->
+                  <ellipse cx="90" cy="134" rx="46" ry="40" fill="#9E6B47"/>
+                  <ellipse cx="90" cy="136" rx="28" ry="28" fill="#DFBE9F"/>
+                  <!-- Waving Paw -->
+                  <ellipse id="barnaby-paw" cx="136" cy="116" rx="14" ry="20" transform="rotate(-25 136 116)" fill="#9E6B47"/>
+                  <!-- Head -->
+                  <circle cx="90" cy="76" r="42" fill="#9E6B47"/>
+                  <ellipse cx="90" cy="87" rx="20" ry="15" fill="#EAD3BC"/>
+                  <ellipse cx="90" cy="81" rx="7" ry="5" fill="#362419"/>
+                  <path d="M82 91Q90 98 98 91" stroke="#362419" stroke-width="2.4" stroke-linecap="round"/>
+                  <g class="animate-blink">
+                    <circle cx="75" cy="69" r="4" fill="#231914"/>
+                    <circle cx="105" cy="69" r="4" fill="#231914"/>
+                  </g>
+                  <circle cx="65" cy="81" r="6" fill="#E58B78" opacity="0.5"/>
+                  <circle cx="115" cy="81" r="6" fill="#E58B78" opacity="0.5"/>
+                  <!-- Mini Stethoscope -->
+                  <path d="M66 108C66 130 114 130 114 108" stroke="#3D6B5E" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="90" cy="131" r="7" fill="#C59B5F"/>
+                </svg>
+              </button>
+
+              <h3 class="font-editorial text-2xl text-forest mt-4">Barnaby Bear</h3>
+              <p class="text-xs font-medium text-slateMuted mt-0.5">Warm &bull; Reassuring &bull; Brave Hugs</p>
+
+              <!-- Speech Bubble -->
+              <div id="speech-barnaby" class="mt-3 p-3.5 rounded-2xl bg-alabaster border hairline text-xs sm:text-sm text-forest/90 leading-relaxed min-h-[4.5rem]">
+                "Tap me! My stethoscope listens to your ticker-thump heartbeat—it never pinches or hurts!"
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="interactWithMascot('barnaby')"
+              class="mt-4 w-full py-2.5 px-4 rounded-full bg-[#F7ECE4] hover:bg-[#EED9CA] text-[#6E4224] text-xs font-semibold transition"
+            >
+              Wave to Barnaby
+            </button>
+          </article>
+
+          <!-- 2. PIP THE BUNNY -->
+          <article
+            id="card-pip"
+            class="group bg-white rounded-[2rem] border hairline p-6 flex flex-col justify-between shadow-card hover:shadow-editorial transition-all duration-300"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-terracotta-dark bg-terracotta-soft px-3 py-1 rounded-full">
+                  Listening &amp; Veggies
+                </span>
+                <span id="badge-pip" class="hidden text-xs font-bold text-sage" title="Friend Met!">&#10003; Met</span>
+              </div>
+
+              <button
+                type="button"
+                onclick="interactWithMascot('pip')"
+                aria-label="Interact with Pip the Bunny"
+                class="w-full mt-4 rounded-2xl bg-[#FDF5F3] p-4 flex flex-col items-center cursor-pointer focus:outline-none"
+              >
+                <svg id="svg-pip" class="w-40 h-40 animate-breathe transition-transform duration-300 group-hover:scale-105" style="animation-delay: 0.6s;" viewBox="0 0 180 180" fill="none">
+                  <!-- Long Ears -->
+                  <ellipse cx="72" cy="46" rx="12" ry="36" transform="rotate(-10 72 46)" fill="#F3ECE3" stroke="#D8CEC0" stroke-width="2"/>
+                  <ellipse cx="72" cy="48" rx="6" ry="24" transform="rotate(-10 72 48)" fill="#F3B8AD"/>
+                  <ellipse cx="108" cy="46" rx="12" ry="36" transform="rotate(10 108 46)" fill="#F3ECE3" stroke="#D8CEC0" stroke-width="2"/>
+                  <ellipse cx="108" cy="48" rx="6" ry="24" transform="rotate(10 108 48)" fill="#F3B8AD"/>
+                  <!-- Body -->
+                  <ellipse cx="90" cy="140" rx="38" ry="34" fill="#F3ECE3" stroke="#D8CEC0" stroke-width="2"/>
+                  <!-- Head -->
+                  <circle cx="90" cy="94" r="36" fill="#F3ECE3" stroke="#D8CEC0" stroke-width="2"/>
+                  <g class="animate-blink">
+                    <circle cx="77" cy="88" r="3.8" fill="#2A2421"/>
+                    <circle cx="103" cy="88" r="3.8" fill="#2A2421"/>
+                  </g>
+                  <polygon points="90,96 85,102 95,102" fill="#E68A7C"/>
+                  <path d="M83 106Q90 112 97 106" stroke="#2A2421" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="69" cy="99" r="5.5" fill="#F3B8AD" opacity="0.65"/>
+                  <circle cx="111" cy="99" r="5.5" fill="#F3B8AD" opacity="0.65"/>
+                  <!-- Little Carrot Badge -->
+                  <path d="M90 128L96 146L84 146Z" fill="#D96B4F"/>
+                  <path d="M90 128C87 122 84 123 84 123M90 128C93 122 96 123 96 123" stroke="#3D6B5E" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </button>
+
+              <h3 class="font-editorial text-2xl text-forest mt-4">Pip the Bunny</h3>
+              <p class="text-xs font-medium text-slateMuted mt-0.5">Curious &bull; Playful &bull; Crunchy Carrots</p>
+
+              <div id="speech-pip" class="mt-3 p-3.5 rounded-2xl bg-alabaster border hairline text-xs sm:text-sm text-forest/90 leading-relaxed min-h-[4.5rem]">
+                "Hop, hop! Did you know the doctor's tiny ear-light looks like a mini firefly? Tap me to see me hop!"
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="interactWithMascot('pip')"
+              class="mt-4 w-full py-2.5 px-4 rounded-full bg-terracotta-soft hover:bg-[#F7DCD5] text-terracotta-dark text-xs font-semibold transition"
+            >
+              Make Pip Hop
+            </button>
+          </article>
+
+          <!-- 3. OLLIE OWL -->
+          <article
+            id="card-ollie"
+            class="group bg-white rounded-[2rem] border hairline p-6 flex flex-col justify-between shadow-card hover:shadow-editorial transition-all duration-300"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-sage-dark bg-sage-soft px-3 py-1 rounded-full">
+                  Sleep &amp; Eye Checks
+                </span>
+                <span id="badge-ollie" class="hidden text-xs font-bold text-sage" title="Friend Met!">&#10003; Met</span>
+              </div>
+
+              <button
+                type="button"
+                onclick="interactWithMascot('ollie')"
+                aria-label="Interact with Ollie Owl"
+                class="w-full mt-4 rounded-2xl bg-[#F1F6F4] p-4 flex flex-col items-center cursor-pointer focus:outline-none"
+              >
+                <svg id="svg-ollie" class="w-40 h-40 animate-breathe transition-transform duration-300 group-hover:scale-105" style="animation-delay: 1.2s;" viewBox="0 0 180 180" fill="none">
+                  <!-- Owl Body -->
+                  <ellipse cx="90" cy="104" rx="46" ry="54" fill="#5D7B73"/>
+                  <!-- Belly Feathers -->
+                  <ellipse cx="90" cy="116" rx="31" ry="36" fill="#EAE4D7"/>
+                  <path d="M78 106Q83 111 88 106M92 106Q97 111 102 106M84 120Q90 125 96 120" stroke="#9BB0A9" stroke-width="2" stroke-linecap="round"/>
+                  <!-- Wings -->
+                  <ellipse cx="44" cy="108" rx="12" ry="30" transform="rotate(12 44 108)" fill="#4A655E"/>
+                  <ellipse cx="136" cy="108" rx="12" ry="30" transform="rotate(-12 136 108)" fill="#4A655E"/>
+                  <!-- Ear Tufts -->
+                  <path d="M56 58L66 68L52 74Z" fill="#4A655E"/>
+                  <path d="M124 58L114 68L128 74Z" fill="#4A655E"/>
+                  <!-- Big Wise Owl Eyes -->
+                  <circle cx="73" cy="76" r="17" fill="#FAF8F5" stroke="#3D6B5E" stroke-width="2.5"/>
+                  <circle cx="107" cy="76" r="17" fill="#FAF8F5" stroke="#3D6B5E" stroke-width="2.5"/>
+                  <g class="animate-blink">
+                    <circle cx="73" cy="76" r="7" fill="#1A2824"/>
+                    <circle cx="107" cy="76" r="7" fill="#1A2824"/>
+                    <circle cx="75.5" cy="73.5" r="2.2" fill="#FFFFFF"/>
+                    <circle cx="109.5" cy="73.5" r="2.2" fill="#FFFFFF"/>
+                  </g>
+                  <!-- Beak -->
+                  <polygon points="90,85 84,94 96,94" fill="#D99B43"/>
+                </svg>
+              </button>
+
+              <h3 class="font-editorial text-2xl text-forest mt-4">Ollie Owl</h3>
+              <p class="text-xs font-medium text-slateMuted mt-0.5">Wise &bull; Calm &bull; Bedtime Stories</p>
+
+              <div id="speech-ollie" class="mt-3 p-3.5 rounded-2xl bg-alabaster border hairline text-xs sm:text-sm text-forest/90 leading-relaxed min-h-[4.5rem]">
+                "Hoo-ray for healthy eyes and cozy bedtimes! Tap me to hear my secret for falling asleep fast."
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="interactWithMascot('ollie')"
+              class="mt-4 w-full py-2.5 px-4 rounded-full bg-sage-soft hover:bg-[#DCE8E3] text-sage-dark text-xs font-semibold transition"
+            >
+              Ask Ollie a Tip
+            </button>
+          </article>
+
+          <!-- 4. TILLY TURTLE -->
+          <article
+            id="card-tilly"
+            class="group bg-white rounded-[2rem] border hairline p-6 flex flex-col justify-between shadow-card hover:shadow-editorial transition-all duration-300"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-[#7A5E2E] bg-[#F6EFE0] px-3 py-1 rounded-full">
+                  Calm Belly Breaths
+                </span>
+                <span id="badge-tilly" class="hidden text-xs font-bold text-sage" title="Friend Met!">&#10003; Met</span>
+              </div>
+
+              <button
+                type="button"
+                onclick="interactWithMascot('tilly')"
+                aria-label="Interact with Tilly Turtle"
+                class="w-full mt-4 rounded-2xl bg-[#FAF7F0] p-4 flex flex-col items-center cursor-pointer focus:outline-none"
+              >
+                <svg id="svg-tilly" class="w-40 h-40 animate-breathe transition-transform duration-300 group-hover:scale-105" style="animation-delay: 1.8s;" viewBox="0 0 180 180" fill="none">
+                  <!-- Turtle Shell -->
+                  <path d="M40 122C40 84 65 64 95 64C125 64 148 84 148 122H40Z" fill="#6E947A" stroke="#3D6B5E" stroke-width="2.5"/>
+                  <!-- Shell Hexagon Pattern -->
+                  <path d="M74 74L95 68L116 74L116 96L95 104L74 96Z" stroke="#DCE8DF" stroke-width="2" fill="none"/>
+                  <rect x="34" y="118" width="120" height="10" rx="5" fill="#C59B5F"/>
+                  <!-- Feet -->
+                  <ellipse cx="62" cy="135" rx="14" ry="9" fill="#95B89E"/>
+                  <ellipse cx="122" cy="135" rx="14" ry="9" fill="#95B89E"/>
+                  <!-- Turtle Head -->
+                  <path d="M44 114C28 114 20 104 20 94C20 82 30 74 42 74C54 74 60 84 58 98" fill="#95B89E" stroke="#3D6B5E" stroke-width="2"/>
+                  <g class="animate-blink">
+                    <circle cx="34" cy="88" r="3.5" fill="#1A2824"/>
+                  </g>
+                  <path d="M26 98Q33 103 40 98" stroke="#1A2824" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="43" cy="95" r="4.5" fill="#E58B78" opacity="0.55"/>
+                </svg>
+              </button>
+
+              <h3 class="font-editorial text-2xl text-forest mt-4">Tilly Turtle</h3>
+              <p class="text-xs font-medium text-slateMuted mt-0.5">Patient &bull; Gentle &bull; Deep Breaths</p>
+
+              <div id="speech-tilly" class="mt-3 p-3.5 rounded-2xl bg-alabaster border hairline text-xs sm:text-sm text-forest/90 leading-relaxed min-h-[4.5rem]">
+                "Slow and steady wins the day! Tap me to practice a super-calm turtle belly breath together."
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="interactWithMascot('tilly')"
+              class="mt-4 w-full py-2.5 px-4 rounded-full bg-[#F6EFE0] hover:bg-[#EADEC4] text-[#664D22] text-xs font-semibold transition"
+            >
+              Breathe with Tilly
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. SIGNATURE FEATURE 2: "MY FIRST DOCTOR VISIT" INTERACTIVE JOURNEY -->
+    <!-- =================================================================== -->
+    <section id="first-visit" class="py-20 sm:py-28 border-t hairline bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-section">
+        <div class="bg-sage-dark text-alabaster rounded-[2.5rem] p-6 sm:p-10 lg:p-14 shadow-editorial relative overflow-hidden">
+          <!-- Subtle Decorative Circle -->
+          <div aria-hidden="true" class="pointer-events-none absolute -right-24 -top-24 w-96 h-96 rounded-full bg-white/5"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+            <div class="lg:col-span-6 space-y-5">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-amber-200 text-xs font-semibold uppercase tracking-wider">
+                Signature Interactive Storybook
+              </span>
+              <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[2.65rem] leading-tight">
+                My First Doctor Visit: An Interactive Adventure for Kids
+              </h2>
+              <p class="text-alabaster/85 text-base leading-relaxed">
+                Designed with child-comfort specialists to turn unfamiliar medical tools into friendly discoveries. Sit together with your child and explore all 5 interactive steps before your appointment.
+              </p>
+
+              <!-- 5-Step Preview List -->
+              <ol class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-sm">
+                <li class="flex items-center gap-2.5 bg-white/8 rounded-2xl px-4 py-3">
+                  <span class="w-6 h-6 rounded-full bg-terracotta text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                  <span>Meet Your Friendly Doctor</span>
+                </li>
+                <li class="flex items-center gap-2.5 bg-white/8 rounded-2xl px-4 py-3">
+                  <span class="w-6 h-6 rounded-full bg-terracotta text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                  <span>Explore the Cozy Room</span>
+                </li>
+                <li class="flex items-center gap-2.5 bg-white/8 rounded-2xl px-4 py-3">
+                  <span class="w-6 h-6 rounded-full bg-terracotta text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                  <span>Discover the Stethoscope</span>
+                </li>
+                <li class="flex items-center gap-2.5 bg-white/8 rounded-2xl px-4 py-3">
+                  <span class="w-6 h-6 rounded-full bg-terracotta text-white text-xs font-bold flex items-center justify-center shrink-0">4</span>
+                  <span>Playful Check-Up Preview</span>
+                </li>
+              </ol>
+
+              <div class="pt-3 flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onclick="openFirstVisitModal()"
+                  class="inline-flex items-center gap-2.5 bg-terracotta hover:bg-terracotta-dark text-white font-semibold text-base px-7 py-4 rounded-full shadow-lg transition transform hover:-translate-y-0.5"
+                >
+                  <span>Start Interactive Journey</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+                <span class="text-xs text-alabaster/70">Includes printable Brave Explorer Certificate</span>
+              </div>
+            </div>
+
+            <!-- Interactive Live Preview Card (Right 6 cols) -->
+            <div class="lg:col-span-6">
+              <div class="bg-alabaster text-forest rounded-[2rem] p-6 sm:p-8 border border-white/20 shadow-xl">
+                <div class="flex items-center justify-between pb-4 border-b hairline">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-sage">Interactive Preview &bull; Step 3</span>
+                  <span class="text-xs text-slateMuted">Tap the Stethoscope!</span>
+                </div>
+
+                <div class="py-6 flex flex-col items-center text-center">
+                  <button
+                    type="button"
+                    onclick="triggerMiniHeartbeat()"
+                    class="group relative w-28 h-28 rounded-full bg-terracotta-soft border-2 border-terracotta/30 flex items-center justify-center hover:scale-105 transition cursor-pointer"
+                    aria-label="Test stethoscope heartbeat preview"
+                  >
+                    <svg id="mini-heart-icon" class="w-14 h-14 text-terracotta animate-heartbeat" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                  </button>
+                  <p id="mini-heartbeat-label" class="font-editorial text-xl text-forest mt-4">
+                    "Thump-thump! Thump-thump!"
+                  </p>
+                  <p class="text-xs sm:text-sm text-slateMuted mt-1.5 max-w-sm">
+                    A stethoscope is like a gentle microphone that listens to your strong heart—it doesn't pinch, poke, or hurt at all.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="openFirstVisitModal()"
+                  class="w-full py-3 rounded-full bg-forest text-alabaster text-xs sm:text-sm font-semibold hover:bg-sage-dark transition"
+                >
+                  Open Full 5-Step Storybook Experience
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. PARENT RESOURCES (Accurate, Reviewed Educational Guides)         -->
+    <!-- =================================================================== -->
+    <section id="resources" class="py-20 sm:py-28 border-t hairline bg-alabaster">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-section">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-sage">Parent Education Library</p>
+            <h2 class="font-editorial text-3xl sm:text-4xl text-forest mt-2">
+              Evidence-based guides for calmer parenting decisions.
+            </h2>
+          </div>
+          <p class="text-xs text-slateMuted max-w-xs bg-white px-4 py-2.5 rounded-2xl border hairline">
+            Educational guides only—always consult your child's paediatrician for personalized medical advice.
+          </p>
+        </div>
+
+        <div id="resources-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically with 5 comprehensive parent guides -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 8. TESTIMONIALS (Clearly Labeled Sample Placeholders)               -->
+    <!-- =================================================================== -->
+    <section id="testimonials" class="py-20 sm:py-28 border-t hairline bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-section">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-sage">Family Experiences</p>
+            <h2 class="font-editorial text-3xl sm:text-4xl text-forest mt-2">
+              Kind words from parents in our care.
+            </h2>
+          </div>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sand border hairline text-xs font-medium text-slateMuted">
+            Sample Template Placeholders — Replace with Verified Clinic Reviews
+          </span>
+        </div>
+
+        <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Populated from CLINIC_CONFIG.testimonials -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 9. INTERACTIVE FAQS (Accessible Accordion)                          -->
+    <!-- =================================================================== -->
+    <section id="faqs" class="py-20 sm:py-28 border-t hairline bg-alabaster">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal-section">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-sage">Frequently Asked Questions</p>
+          <h2 class="font-editorial text-3xl sm:text-4xl text-forest mt-2">
+            Everything parents want to know before visiting.
+          </h2>
+        </div>
+
+        <div id="faq-accordion" class="space-y-3">
+          <!-- Populated from CLINIC_CONFIG.faqs -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 10. CONTACT & LOCATION (Configurable Clinic Details & Map Preview)  -->
+    <!-- =================================================================== -->
+    <section id="contact" class="py-20 sm:py-28 border-t hairline bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+
+          <!-- Left Contact Details (6 cols) -->
+          <div class="lg:col-span-6 flex flex-col justify-between space-y-8">
+            <div class="space-y-4">
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-sage">Visit Our Clinic</p>
+              <h2 class="font-editorial text-3xl sm:text-4xl text-forest">
+                Warm, accessible, and easy to find.
+              </h2>
+              <p class="text-base text-slateMuted">
+                Stroller-friendly ground access, calm sensory-aware waiting spaces, and convenient parking right outside.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 py-6 border-y hairline">
+              <div>
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slateMuted">Clinic Address</h3>
+                <p data-config="address" class="text-sm sm:text-base font-medium text-forest mt-1.5 leading-relaxed">
+                  [124 Meadowbrook Lane, Suite 200, Your City, ST 00000 — Editable]
+                </p>
+                <a
+                  id="maps-external-link"
+                  href="https://maps.google.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-xs font-semibold text-sage hover:text-sage-dark underline underline-offset-4 mt-2"
+                >
+                  <span>Open in Google Maps</span>
+                  <span aria-hidden="true">&nearr;</span>
+                </a>
+              </div>
+
+              <div>
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slateMuted">Opening Hours</h3>
+                <ul id="opening-hours-list" class="text-sm text-forest mt-1.5 space-y-1">
+                  <!-- Hydrated from CLINIC_CONFIG.hours -->
+                </ul>
+              </div>
+
+              <div>
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slateMuted">Direct Telephone</h3>
+                <a href="tel:+15550192834" data-config-href="phoneHref" class="text-base font-semibold text-forest hover:text-sage mt-1.5 block">
+                  <span data-config="phone">(555) 019-2834</span>
+                </a>
+                <span class="text-xs text-slateMuted">Nurse triage &amp; scheduling line</span>
+              </div>
+
+              <div>
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slateMuted">General Inquiries</h3>
+                <a href="mailto:care@meadowbrookpaediatrics.example" data-config-href="emailHref" class="text-sm font-semibold text-forest hover:text-sage mt-1.5 block break-all">
+                  <span data-config="email">care@meadowbrookpaediatrics.example</span>
+                </a>
+                <span class="text-xs text-slateMuted">Non-urgent administrative questions</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <button
+                type="button"
+                onclick="openBookingModal()"
+                class="inline-flex items-center gap-2 bg-sage hover:bg-sage-dark text-alabaster text-sm font-semibold px-7 py-4 rounded-full shadow-sm transition"
+              >
+                <span>Request an Appointment</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+
+              <!-- Social Links -->
+              <div class="flex items-center gap-2.5" aria-label="Clinic Social Media">
+                <a id="social-instagram" href="#contact" onclick="showToast('Configure your clinic Instagram URL in CLINIC_CONFIG.social.instagram')" class="px-3.5 py-2 rounded-full border hairline text-xs font-medium text-forest hover:bg-sand transition">Instagram</a>
+                <a id="social-facebook" href="#contact" onclick="showToast('Configure your clinic Facebook URL in CLINIC_CONFIG.social.facebook')" class="px-3.5 py-2 rounded-full border hairline text-xs font-medium text-forest hover:bg-sand transition">Facebook</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Stylized Editorial Neighborhood Map (6 cols) -->
+          <div class="lg:col-span-6">
+            <div class="h-full min-h-[360px] rounded-[2rem] bg-[#EBF2EF] border hairline p-6 flex flex-col justify-between relative overflow-hidden">
+              <!-- Bespoke Vector Neighborhood Map Illustration -->
+              <svg viewBox="0 0 500 340" class="w-full h-full rounded-2xl bg-[#F5F2EB]" role="img" aria-label="Stylized clinic location map illustration">
+                <rect width="500" height="340" fill="#F5F2EB"/>
+                <!-- Park Green Zones -->
+                <rect x="24" y="24" width="150" height="110" rx="24" fill="#DCE9E2"/>
+                <rect x="330" y="200" width="145" height="115" rx="24" fill="#DCE9E2"/>
+                <!-- Roads -->
+                <path d="M0 175H500" stroke="#FFFFFF" stroke-width="24"/>
+                <path d="M250 0V340" stroke="#FFFFFF" stroke-width="24"/>
+                <path d="M0 175H500" stroke="#E2DBD0" stroke-width="2" stroke-dasharray="6 6"/>
+                <path d="M250 0V340" stroke="#E2DBD0" stroke-width="2" stroke-dasharray="6 6"/>
+                <!-- Secondary Lanes -->
+                <path d="M110 0V340" stroke="#FFFFFF" stroke-width="12"/>
+                <path d="M0 265H500" stroke="#FFFFFF" stroke-width="12"/>
+                <!-- Clinic Pin Beacon -->
+                <circle cx="250" cy="175" r="46" fill="#D96B4F" opacity="0.16"/>
+                <circle cx="250" cy="175" r="24" fill="#D96B4F" opacity="0.28"/>
+                <path d="M250 125C232 125 218 139 218 157C218 180 250 206 250 206C250 206 282 180 282 157C282 139 268 125 250 125Z" fill="#3D6B5E"/>
+                <circle cx="250" cy="156" r="10" fill="#FAF8F5"/>
+                <!-- Label Pill -->
+                <rect x="165" y="214" width="170" height="34" rx="17" fill="#1A2824"/>
+                <text x="250" y="235" text-anchor="middle" fill="#FAF8F5" font-size="12" font-family="Plus Jakarta Sans, sans-serif" font-weight="600">
+                  Clinic Location Pin
+                </text>
+              </svg>
+
+              <div class="mt-4 bg-white/95 backdrop-blur-xs rounded-2xl p-4 border hairline flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p class="text-xs font-semibold text-forest">Interactive Map Embed Ready</p>
+                  <p class="text-xs text-slateMuted">Add your clinic's Google Maps embed or place URL in <code class="font-mono text-forest">CLINIC_CONFIG.mapUrl</code>.</p>
+                </div>
+                <a
+                  href="https://maps.google.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-4 py-2 rounded-full bg-sage-soft text-sage-dark text-xs font-semibold hover:bg-sage hover:text-white transition"
+                >
+                  Directions
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PREMIUM FOOTER & MEDICAL DISCLAIMER                                   -->
+  <!-- ===================================================================== -->
+  <footer class="bg-forest text-alabaster pt-16 pb-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/12">
+
+        <!-- Brand Column (4 cols) -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-sage text-alabaster flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M16 27C16 27 6 20.5 6 12.5C6 8.9 8.9 6 12.5 6C14.5 6 16 7.1 16 7.1C16 7.1 17.5 6 19.5 6C23.1 6 26 8.9 26 12.5C26 20.5 16 27 16 27Z" stroke="currentColor" stroke-width="2"/>
+                <path d="M16 11V19M12 15H20" stroke="#F6C89F" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span data-config="clinicName" class="font-editorial text-xl text-white">Meadowbrook Paediatrics</span>
+          </div>
+          <p class="text-sm text-alabaster/75 leading-relaxed max-w-sm">
+            Thoughtful, unhurried paediatric medicine designed to support parents and delight children at every stage of growth.
+          </p>
+          <p class="text-xs text-amber-200/90 bg-white/5 border border-white/10 rounded-xl p-3">
+            <strong>Medical Emergency Notice:</strong> If your child is experiencing a life-threatening emergency, call your local emergency services (e.g., 911 / 999 / 112) or go to the nearest emergency department immediately.
+          </p>
+        </div>
+
+        <!-- Navigation Links (2 cols) -->
+        <div class="lg:col-span-2 space-y-3">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-alabaster/60">Practice</h3>
+          <ul class="space-y-2.5 text-sm text-alabaster/85">
+            <li><a href="#home" class="hover:text-white transition">Home</a></li>
+            <li><a href="#about" class="hover:text-white transition">About Us</a></li>
+            <li><a href="#doctor" class="hover:text-white transition">Our Doctor</a></li>
+            <li><a href="#approach" class="hover:text-white transition">Our Approach</a></li>
+            <li><a href="#faqs" class="hover:text-white transition">FAQs</a></li>
+          </ul>
+        </div>
+
+        <!-- Clinical Services (3 cols) -->
+        <div class="lg:col-span-3 space-y-3">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-alabaster/60">Clinical Care</h3>
+          <ul class="space-y-2.5 text-sm text-alabaster/85">
+            <li><a href="#services" class="hover:text-white transition">Newborn &amp; Well-Child Care</a></li>
+            <li><a href="#services" class="hover:text-white transition">Vaccinations &amp; Immunizations</a></li>
+            <li><a href="#services" class="hover:text-white transition">Same-Day Sick Visits</a></li>
+            <li><a href="#kids-corner" class="hover:text-white transition">Kids' Corner &amp; Woodland Friends</a></li>
+            <li><button type="button" onclick="openFirstVisitModal()" class="hover:text-white transition text-left">My First Doctor Visit Tour</button></li>
+          </ul>
+        </div>
+
+        <!-- Contact & Legal (3 cols) -->
+        <div class="lg:col-span-3 space-y-3">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-alabaster/60">Contact &amp; Policies</h3>
+          <p data-config="address" class="text-sm text-alabaster/85">[124 Meadowbrook Lane, Suite 200, Your City, ST 00000]</p>
+          <p class="text-sm text-alabaster/85">Tel: <span data-config="phone">(555) 019-2834</span></p>
+          <div class="pt-2 flex flex-wrap gap-3 text-xs text-alabaster/75">
+            <button type="button" onclick="openLegalModal('privacy')" class="underline hover:text-white">Privacy Policy</button>
+            <button type="button" onclick="openLegalModal('accessibility')" class="underline hover:text-white">Accessibility</button>
+            <button type="button" onclick="openLegalModal('disclaimer')" class="underline hover:text-white">Medical Disclaimer</button>
+            <button type="button" onclick="openLegalModal('agency')" class="underline text-amber-200 hover:text-white">Clinic Setup Guide</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-alabaster/60">
+        <p>&copy; <span id="current-year">2026</span> <span data-config="clinicName">Meadowbrook Paediatrics</span>. All rights reserved. Content is educational and does not replace professional medical diagnosis.</p>
+        <p>Designed for Independent Paediatric Practices</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: 6-STEP ADVANCED APPOINTMENT BOOKING INTERFACE                -->
+  <!-- ===================================================================== -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+    <div class="fixed inset-0 bg-forest/60 backdrop-blur-xs" onclick="closeBookingModal()"></div>
+    <div class="fixed inset-0 overflow-y-auto p-3 sm:p-6 flex items-center justify-center">
+      <div class="relative w-full max-w-2xl bg-alabaster rounded-[2rem] border hairline shadow-2xl overflow-hidden my-auto">
+
+        <!-- Modal Header -->
+        <div class="bg-white px-6 py-5 border-b hairline flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.15em] text-sage">Appointment Request</span>
+            <h2 id="booking-modal-title" class="font-editorial text-xl sm:text-2xl text-forest">
+              Schedule Your Child's Visit
+            </h2>
+          </div>
+          <button
+            type="button"
+            aria-label="Close appointment booking modal"
+            onclick="closeBookingModal()"
+            class="p-2.5 rounded-full border hairline hover:bg-sand text-forest transition"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <!-- 6-Step Visual Progress Bar -->
+        <div id="booking-progress-wrapper" class="px-6 pt-5 pb-2 bg-alabaster">
+          <div class="flex items-center justify-between text-xs font-semibold text-slateMuted mb-2">
+            <span id="booking-step-label">Step 1 of 6: Visit Type</span>
+            <span id="booking-step-percent">17%</span>
+          </div>
+          <div class="w-full h-2 bg-sand rounded-full overflow-hidden">
+            <div id="booking-progress-bar" class="h-full bg-sage rounded-full transition-all duration-300" style="width: 17%;"></div>
+          </div>
+        </div>
+
+        <!-- Step Body Container -->
+        <div id="booking-step-body" class="p-6 sm:p-8 max-h-[68vh] overflow-y-auto">
+          <!-- Rendered dynamically by renderBookingStep() -->
+        </div>
+
+        <!-- Modal Footer Controls -->
+        <div id="booking-footer-controls" class="px-6 py-4 bg-white border-t hairline flex items-center justify-between gap-3">
+          <button
+            id="booking-back-btn"
+            type="button"
+            onclick="prevBookingStep()"
+            class="px-5 py-2.5 rounded-full border hairline text-sm font-semibold text-forest hover:bg-sand transition disabled:opacity-40"
+          >
+            &larr; Back
+          </button>
+          <button
+            id="booking-next-btn"
+            type="button"
+            onclick="nextBookingStep()"
+            class="px-6 py-3 rounded-full bg-sage hover:bg-sage-dark text-alabaster text-sm font-semibold shadow-sm transition"
+          >
+            Continue &rarr;
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: "MY FIRST DOCTOR VISIT" 5-STEP INTERACTIVE KIDS' JOURNEY     -->
+  <!-- ===================================================================== -->
+  <div id="first-visit-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="first-visit-title">
+    <div class="fixed inset-0 bg-forest/65 backdrop-blur-xs" onclick="closeFirstVisitModal()"></div>
+    <div class="fixed inset-0 overflow-y-auto p-3 sm:p-6 flex items-center justify-center">
+      <div class="relative w-full max-w-3xl bg-[#FAF6F0] rounded-[2.25rem] border hairline shadow-2xl overflow-hidden my-auto">
+
+        <!-- Header -->
+        <div class="bg-sage-dark text-alabaster px-6 py-5 flex items-center justify-between">
+          <div>
+            <span class="text-[11px] uppercase tracking-[0.15em] text-amber-200 font-semibold">Interactive Kids' Storybook</span>
+            <h2 id="first-visit-title" class="font-editorial text-xl sm:text-2xl">My First Doctor Visit</h2>
+          </div>
+          <button
+            type="button"
+            aria-label="Close My First Doctor Visit storybook"
+            onclick="closeFirstVisitModal()"
+            class="p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <!-- Step Pills -->
+        <div class="px-6 pt-4 pb-2 bg-[#F2ECE4] border-b hairline flex items-center justify-between gap-2 overflow-x-auto">
+          <div id="fv-step-pills" class="flex items-center gap-2 text-xs font-semibold">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Interactive Stage -->
+        <div id="fv-stage-body" class="p-6 sm:p-8 max-h-[68vh] overflow-y-auto">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Footer Navigation -->
+        <div class="px-6 py-4 bg-white border-t hairline flex items-center justify-between">
+          <button
+            id="fv-prev-btn"
+            type="button"
+            onclick="changeFirstVisitStep(-1)"
+            class="px-5 py-2.5 rounded-full border hairline text-sm font-semibold text-forest hover:bg-sand transition"
+          >
+            &larr; Previous Page
+          </button>
+          <span id="fv-page-indicator" class="text-xs font-semibold text-slateMuted">Page 1 of 5</span>
+          <button
+            id="fv-next-btn"
+            type="button"
+            onclick="changeFirstVisitStep(1)"
+            class="px-6 py-2.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-sm font-semibold transition"
+          >
+            Next Page &rarr;
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: PARENT GUIDE READER / LEGAL / CLINIC CUSTOMIZATION GUIDE     -->
+  <!-- ===================================================================== -->
+  <div id="info-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+    <div class="fixed inset-0 bg-forest/55 backdrop-blur-xs" onclick="closeInfoModal()"></div>
+    <div class="fixed inset-0 overflow-y-auto p-4 sm:p-6 flex items-center justify-center">
+      <div class="relative w-full max-w-2xl bg-white rounded-[2rem] border hairline shadow-2xl p-6 sm:p-8 my-auto">
+        <div class="flex items-start justify-between gap-4 pb-4 border-b hairline">
+          <div>
+            <span id="info-modal-eyebrow" class="text-xs font-semibold uppercase tracking-wider text-sage">Resource</span>
+            <h2 id="info-modal-title" class="font-editorial text-2xl sm:text-3xl text-forest mt-1">Title</h2>
+          </div>
+          <button
+            type="button"
+            aria-label="Close dialog"
+            onclick="closeInfoModal()"
+            class="p-2.5 rounded-full border hairline hover:bg-sand text-forest transition"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div id="info-modal-content" class="py-6 text-sm sm:text-base text-slateMuted leading-relaxed space-y-4 max-h-[65vh] overflow-y-auto">
+        </div>
+        <div class="pt-4 border-t hairline flex justify-end">
+          <button type="button" onclick="closeInfoModal()" class="px-6 py-2.5 rounded-full bg-forest text-alabaster text-sm font-semibold hover:bg-sage-dark transition">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-blocking Toast Notification (Replaces alert()) -->
+  <div id="toast-banner" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-forest text-alabaster px-5 py-3.5 rounded-2xl shadow-xl border border-white/15 text-xs sm:text-sm">
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CENTRALIZED COMMERCIAL CONFIGURATION & INTERACTIVE APPLICATION LOGIC  -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * CLINIC_CONFIG — SINGLE-FILE REUSABLE COMMERCIAL CUSTOMIZATION OBJECT
+     * Edit this object to rebrand and deploy for any independent paediatric clinic.
+     * =========================================================================
+     */
+    const CLINIC_CONFIG = {
+      clinicName: "Meadowbrook Paediatrics",
+      clinicTagline: "Private Children's Medicine",
+      announcementText: "Now welcoming newborn & new family registrations — Same-day sick visit slots reserved daily.",
+      colors: {
+        bg: "#FAF8F5",
+        surface: "#F2ECE4",
+        primary: "#3D6B5E",
+        primaryDark: "#2B4D43",
+        primarySoft: "#EBF2EF",
+        accent: "#D96B4F",
+        ink: "#1A2824"
+      },
+      hero: {
+        eyebrow: "Independent Paediatric Medicine • Newborn to 18 Years",
+        headline: "Gentle, unhurried medicine for every chapter of childhood.",
+        subheadline: "We combine evidence-based paediatric care with unhurried consultations and a calm, child-centered sanctuary—so parents feel heard and children genuinely enjoy visiting their doctor.",
+        trustIndicators: [
+          { title: "Unhurried Visits", sub: "Dedicated time for every parent question" },
+          { title: "Same-Day Sick Care", sub: "Reserved acute slots for urgent needs" },
+          { title: "Direct Physician Continuity", sub: "Consistent care from a doctor who knows you" }
+        ]
+      },
+      doctor: {
+        name: "Dr. [First Last], MD, FAAP",
+        photo: "", // Add URL/path to doctor's photo; falls back gracefully to editorial portrait frame
+        qualifications: "[Board-Certified Paediatrician • Medical School & Residency Credentials Placeholder]",
+        experience: "[X+ Years in Primary Paediatric Care — Editable]",
+        specializations: "Newborn Care, Developmental Paediatrics & Preventive Health",
+        bio: "\"Every child arrives with their own temperament, curiosity, and pace. My role as your paediatrician is not simply to examine symptoms, but to listen deeply to parents, build a warm rapport with your child, and offer steady, evidence-based guidance through every milestone.\"",
+        philosophy: "Calm communication, gentle examinations, and collaborative care plans designed around your child's comfort and long-term wellbeing."
+      },
+      contact: {
+        address: "[124 Meadowbrook Lane, Suite 200, Your City, ST 00000 — Editable]",
+        phone: "(555) 019-2834",
+        phoneHref: "tel:+15550192834",
+        email: "care@meadowbrookpaediatrics.example",
+        emailHref: "mailto:care@meadowbrookpaediatrics.example",
+        mapUrl: "https://maps.google.com",
+        hours: [
+          { day: "Mon – Fri", time: "8:30 AM – 5:30 PM" },
+          { day: "Saturday", time: "9:00 AM – 1:00 PM (Urgent Sick Visits)" },
+          { day: "Sunday", time: "Closed" }
+        ],
+        social: {
+          instagram: "",
+          facebook: ""
+        }
+      },
+      bookingIntegration: {
+        mode: "demo", // Set to "webhook" or "external_url" when connecting clinic EHR/scheduling
+        externalBookingUrl: "", // e.g. "https://calendly.com/your-clinic" or EHR portal URL
+        webhookEndpoint: "" // Optional POST endpoint for appointment requests
+      },
+      services: [
+        {
+          id: "newborn-care",
+          title: "Newborn Care",
+          category: "early",
+          ageTag: "0 – 3 Months",
+          summary: "Gentle first-week weight checks, feeding & lactation support, jaundice monitoring, and reassuring guidance for new parents.",
+          whatToExpect: "Unhurried 45-minute newborn visits in a warm, quiet room with plenty of time for feeding and sleep questions."
+        },
+        {
+          id: "well-child-visits",
+          title: "Well-Child Visits",
+          category: "preventive",
+          ageTag: "Infancy – 18 Yrs",
+          summary: "Comprehensive preventive check-ups tracking physical health, vision, hearing, school readiness, and emotional wellbeing.",
+          whatToExpect: "Head-to-toe gentle examination, milestone review, and personalized preventive roadmap for the year ahead."
+        },
+        {
+          id: "vaccinations",
+          title: "Vaccinations",
+          category: "preventive",
+          ageTag: "All Ages",
+          summary: "Evidence-based childhood and adolescent immunizations delivered with comfort-first distraction techniques.",
+          whatToExpect: "Clear discussion of each vaccine's purpose and soothing comfort measures to keep tears to a minimum."
+        },
+        {
+          id: "growth-development",
+          title: "Growth & Development",
+          category: "preventive",
+          ageTag: "Early Childhood",
+          summary: "Thoughtful monitoring of motor skills, speech, social connection, and personalized growth curves.",
+          whatToExpect: "Validated developmental screenings paired with practical play-based activities and specialist referrals if needed."
+        },
+        {
+          id: "sick-visits",
+          title: "Sick Visits",
+          category: "acute",
+          ageTag: "Same-Day Slots",
+          summary: "Prompt evaluation for fevers, earaches, coughs, rashes, tummy troubles, and minor injuries.",
+          whatToExpect: "Same-day reserved appointments with clear home-care instructions and follow-up check-ins."
+        },
+        {
+          id: "nutrition-guidance",
+          title: "Nutrition Guidance",
+          category: "early",
+          ageTag: "Infants – Teens",
+          summary: "Practical support for starting solids, picky eating phases, food allergies, and balanced family nutrition.",
+          whatToExpect: "Judgment-free dietary guidance tailored to your child's growth curve and family food culture."
+        },
+        {
+          id: "sleep-guidance",
+          title: "Sleep Guidance",
+          category: "early",
+          ageTag: "Newborns – School Age",
+          summary: "Gentle, developmentally appropriate strategies for infant sleep routines, night wakings, and healthy rest habits.",
+          whatToExpect: "Customized, responsive sleep plans aligned with your parenting style and safe-sleep best practices."
+        },
+        {
+          id: "adolescent-health",
+          title: "Adolescent Health",
+          category: "acute",
+          ageTag: "12 – 18 Years",
+          summary: "Respectful, age-appropriate care covering puberty, sports physicals, stress resilience, and healthy independence.",
+          whatToExpect: "A supportive clinical space that builds trust with teens while keeping parents thoughtfully involved."
+        }
+      ],
+      resources: [
+        {
+          id: "prep-first-visit",
+          tag: "Visit Preparation",
+          title: "Preparing Your Child for Their First Doctor Visit",
+          readTime: "4 min read",
+          summary: "Simple, reassuring ways to talk about check-ups at home—plus what to pack in your clinic bag.",
+          body: [
+            "Children feel calmer when they know what to expect. A day or two before your appointment, read a story or explore our interactive 'My First Doctor Visit' guide together.",
+            "Bring a favourite comfort item—a small stuffed animal or blanket—so your child has a familiar friend during their exam.",
+            "Helpful items to bring: previous immunization records, a list of any questions you want to cover, and feeding/diaper notes for newborns."
+          ]
+        },
+        {
+          id: "newborn-essentials",
+          tag: "Newborn Care",
+          title: "The First 30 Days: Feeding, Safe Sleep & When to Call",
+          readTime: "6 min read",
+          summary: "A calm overview of newborn feeding cues, safe sleep foundations, and normal early adjustments.",
+          body: [
+            "Newborns typically feed 8 to 12 times in 24 hours. Early hunger cues include rooting, hand-to-mouth movements, and soft stirring—crying is usually a late cue.",
+            "Safe Sleep ABCs: Always place your baby Alone, on their Back, in a safety-approved Crib or bassinet with a firm, flat mattress and no loose bedding.",
+            "Contact your paediatrician promptly if a baby under 3 months develops a rectal temperature of 100.4°F (38°C) or higher, shows fewer wet diapers, or seems unusually lethargic."
+          ]
+        },
+        {
+          id: "vaccine-overview",
+          tag: "Preventive Health",
+          title: "Understanding Routine Childhood Vaccinations",
+          readTime: "5 min read",
+          summary: "How routine immunizations protect infants and children, plus comfort tips for appointment day.",
+          body: [
+            "Routine childhood vaccines are carefully studied and recommended by national paediatric academies to protect children against serious preventable illnesses.",
+            "During your visit, we review every scheduled vaccine with you beforehand and answer any questions you may have.",
+            "Mild fussiness or a low-grade fever for 24–48 hours afterward can be a normal sign of the immune system building protection."
+          ]
+        },
+        {
+          id: "developmental-milestones",
+          tag: "Growth & Milestones",
+          title: "Tracking Speech, Movement & Social Milestones",
+          readTime: "5 min read",
+          summary: "Understanding developmental ranges—and how everyday play nurtures early brain connections.",
+          body: [
+            "Every child develops along a natural spectrum. Milestones help us celebrate progress and spot areas where extra support can make a meaningful difference early on.",
+            "Simple daily habits—talking aloud during routines, reading picture books together, and floor tummy-time—are among the strongest builders of early language and motor coordination."
+          ]
+        },
+        {
+          id: "healthy-daily-habits",
+          tag: "Family Wellness",
+          title: "Building Calm Bedtimes, Nutrition & Screen Balance",
+          readTime: "4 min read",
+          summary: "Sustainable daily rhythms that support growing bodies, focus, and emotional regulation.",
+          body: [
+            "Consistent wind-down cues—such as a warm bath, dim lighting, and 15 minutes of reading—signal a child's brain that it is time for restorative sleep.",
+            "Offer colourful whole foods without pressure: parents decide what and when food is offered, while children decide how much to eat."
+          ]
+        }
+      ],
+      testimonials: [
+        {
+          quote: "[Sample Placeholder] From our newborn's first week check-up, we felt completely unhurried. Every question was answered with warmth and clarity, and our toddler actually asks when we get to visit Barnaby Bear again.",
+          author: "[Parent Name Placeholder]",
+          detail: "[Sample Review — Parent of Newborn & 3-Year-Old]"
+        },
+        {
+          quote: "[Sample Placeholder] Having a paediatrician who remembers our children's personalities and offers same-day sick visits has brought our family enormous peace of mind.",
+          author: "[Parent Name Placeholder]",
+          detail: "[Sample Review — Family Enrolled Since 2024]"
+        },
+        {
+          quote: "[Sample Placeholder] The clinic feels like a calm living room rather than a cold hospital. Our daughter used the First Doctor Visit storybook before coming in and breezed through her check-up.",
+          author: "[Parent Name Placeholder]",
+          detail: "[Sample Review — Parent of 5-Year-Old]"
+        }
+      ],
+      faqs: [
+        {
+          q: "Are you currently accepting new newborn and paediatric patients?",
+          a: "Yes. We welcome newborns, infants, children, and adolescents up to age 18. Expectant parents are also invited to schedule a complimentary prenatal meet-and-greet visit."
+        },
+        {
+          q: "Do you offer same-day appointments when my child is sick?",
+          a: "Yes. We reserve dedicated appointment slots every weekday—and Saturday morning urgent hours—specifically for acute illnesses such as fevers, ear pain, sore throats, and rashes."
+        },
+        {
+          q: "What should we bring to our child's first visit?",
+          a: "Please bring your child's previous immunization records, any relevant medical history, a list of current medications, and your insurance card or billing details. Feel free to bring a favourite comfort toy as well."
+        },
+        {
+          q: "How do you help nervous children feel comfortable during exams?",
+          a: "We take an unhurried, child-led approach—explaining tools before using them, allowing younger children to sit on a parent's lap, and incorporating our interactive Woodland Friends characters to make the experience familiar and playful."
+        },
+        {
+          q: "How do insurance, self-pay, and clinic hours work?",
+          a: "[Configurable Clinic Policy Placeholder] Please contact our front desk or check our clinic registration packet for current accepted insurance plans, transparent self-pay fee schedules, and after-hours nurse guidance protocols."
+        }
+      ]
+    };
+
+    /**
+     * =========================================================================
+     * 1. HYDRATE CONFIGURATION & SEO STRUCTURED DATA
+     * =========================================================================
+     */
+    function applyClinicConfig() {
+      // Apply Brand CSS Variables
+      const root = document.documentElement;
+      root.style.setProperty('--color-bg', CLINIC_CONFIG.colors.bg);
+      root.style.setProperty('--color-surface', CLINIC_CONFIG.colors.surface);
+      root.style.setProperty('--color-primary', CLINIC_CONFIG.colors.primary);
+      root.style.setProperty('--color-primary-dark', CLINIC_CONFIG.colors.primaryDark);
+      root.style.setProperty('--color-primary-soft', CLINIC_CONFIG.colors.primarySoft);
+      root.style.setProperty('--color-accent', CLINIC_CONFIG.colors.accent);
+      root.style.setProperty('--color-ink', CLINIC_CONFIG.colors.ink);
+
+      // Update Page Title & Meta
+      document.title = `${CLINIC_CONFIG.clinicName} | ${CLINIC_CONFIG.hero.headline}`;
+
+      // Map data-config text fields
+      const textMap = {
+        clinicName: CLINIC_CONFIG.clinicName,
+        clinicTagline: CLINIC_CONFIG.clinicTagline,
+        announcementText: CLINIC_CONFIG.announcementText,
+        phone: CLINIC_CONFIG.contact.phone,
+        email: CLINIC_CONFIG.contact.email,
+        address: CLINIC_CONFIG.contact.address,
+        heroEyebrow: CLINIC_CONFIG.hero.eyebrow,
+        heroHeadline: CLINIC_CONFIG.hero.headline,
+        heroSubheadline: CLINIC_CONFIG.hero.subheadline,
+        trust1Title: CLINIC_CONFIG.hero.trustIndicators[0]?.title || "",
+        trust1Sub: CLINIC_CONFIG.hero.trustIndicators[0]?.sub || "",
+        trust2Title: CLINIC_CONFIG.hero.trustIndicators[1]?.title || "",
+        trust2Sub: CLINIC_CONFIG.hero.trustIndicators[1]?.sub || "",
+        trust3Title: CLINIC_CONFIG.hero.trustIndicators[2]?.title || "",
+        trust3Sub: CLINIC_CONFIG.hero.trustIndicators[2]?.sub || "",
+        doctorName: CLINIC_CONFIG.doctor.name,
+        doctorQualifications: CLINIC_CONFIG.doctor.qualifications,
+        doctorExperience: CLINIC_CONFIG.doctor.experience,
+        doctorSpecializations: CLINIC_CONFIG.doctor.specializations,
+        doctorBio: CLINIC_CONFIG.doctor.bio,
+        doctorPhilosophy: CLINIC_CONFIG.doctor.philosophy
+      };
+
+      document.querySelectorAll('[data-config]').forEach(el => {
+        const key = el.getAttribute('data-config');
+        if (textMap[key] !== undefined) {
+          el.textContent = textMap[key];
+        }
+      });
+
+      document.querySelectorAll('[data-config-href]').forEach(el => {
+        const key = el.getAttribute('data-config-href');
+        if (CLINIC_CONFIG.contact[key]) {
+          el.setAttribute('href', CLINIC_CONFIG.contact[key]);
+        }
+      });
+
+      // Doctor Photo Swap if configured
+      if (CLINIC_CONFIG.doctor.photo) {
+        const img = document.getElementById('doctor-photo-img');
+        const placeholder = document.getElementById('doctor-portrait-placeholder');
+        img.src = CLINIC_CONFIG.doctor.photo;
+        img.alt = `${CLINIC_CONFIG.doctor.name} — Paediatrician`;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      }
+
+      // Opening Hours
+      const hoursList = document.getElementById('opening-hours-list');
+      hoursList.innerHTML = CLINIC_CONFIG.contact.hours.map(h =>
+        `<li class="flex justify-between gap-2"><span class="font-medium">${h.day}:</span> <span class="text-slateMuted">${h.time}</span></li>`
+      ).join('');
+
+      // Maps Link
+      const mapsLink = document.getElementById('maps-external-link');
+      if (mapsLink && CLINIC_CONFIG.contact.mapUrl) {
+        mapsLink.href = CLINIC_CONFIG.contact.mapUrl;
+      }
+
+      // Social Links
+      if (CLINIC_CONFIG.contact.social.instagram) {
+        const ig = document.getElementById('social-instagram');
+        ig.href = CLINIC_CONFIG.contact.social.instagram;
+        ig.target = "_blank";
+        ig.rel = "noopener noreferrer";
+        ig.onclick = null;
+      }
+      if (CLINIC_CONFIG.contact.social.facebook) {
+        const fb = document.getElementById('social-facebook');
+        fb.href = CLINIC_CONFIG.contact.social.facebook;
+        fb.target = "_blank";
+        fb.rel = "noopener noreferrer";
+        fb.onclick = null;
+      }
+
+      // Schema.org JSON-LD Structured Data
+      const schemaData = {
+        "@context": "https://schema.org",
+        "@type": "MedicalClinic",
+        "name": CLINIC_CONFIG.clinicName,
+        "medicalSpecialty": "Pediatric",
+        "telephone": CLINIC_CONFIG.contact.phone,
+        "email": CLINIC_CONFIG.contact.email,
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": CLINIC_CONFIG.contact.address
+        }
+      };
+      document.getElementById('clinic-schema').textContent = JSON.stringify(schemaData);
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+    }
+
+    /**
+     * =========================================================================
+     * 2. RENDER SERVICES, PARENT RESOURCES, TESTIMONIALS & FAQS
+     * =========================================================================
+     */
+    const SERVICE_ICONS = [
+      '<path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+      '<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+      '<path d="M19 5L5 19M14 4l6 6M4 14l6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+      '<path d="M4 18h16M7 14v4M12 10v8M17 6v12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+      '<path d="M12 3v3m0 12v3M3 12h3m12 0h3m-4.2-4.8l2.1-2.1M5.1 18.9l2.1-2.1m0-9.6L5.1 5.1m13.8 13.8l-2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+      '<path d="M12 4c-3.5 0-6 2.8-6 6.5 0 4.5 6 9.5 6 9.5s6-5 6-9.5C18 6.8 15.5 4 12 4z" stroke="currentColor" stroke-width="1.8"/>',
+      '<path d="M20 14.5A8 8 0 119.5 4a6.5 6.5 0 0010.5 10.5z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+      '<path d="M12 12a4 4 0 100-8 4 4 0 000 8zm-7 8a7 7 0 0114 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+    ];
+
+    function renderServices(filter = 'all') {
+      const grid = document.getElementById('services-grid');
+      const filtered = filter === 'all'
+        ? CLINIC_CONFIG.services
+        : CLINIC_CONFIG.services.filter(s => s.category === filter);
+
+      grid.innerHTML = filtered.map((service, idx) => `
+        <article class="group bg-alabaster hover:bg-white rounded-[2rem] border hairline p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:shadow-card">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="w-11 h-11 rounded-2xl bg-sage-soft text-sage flex items-center justify-center group-hover:bg-sage group-hover:text-alabaster transition-colors">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  ${SERVICE_ICONS[idx % SERVICE_ICONS.length]}
+                </svg>
+              </div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white border hairline text-slateMuted">
+                ${service.ageTag}
+              </span>
+            </div>
+
+            <h3 class="font-editorial text-xl sm:text-2xl text-forest mt-5">${service.title}</h3>
+            <p class="text-sm text-slateMuted mt-2.5 leading-relaxed">${service.summary}</p>
+
+            <div class="mt-4 pt-3.5 border-t hairline">
+              <p class="text-xs text-forest/80 leading-relaxed">
+                <strong class="font-semibold text-forest">What to expect:</strong> ${service.whatToExpect}
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="openBookingModal('${service.title.replace(/'/g, "\\'")}')"
+            class="mt-6 w-full py-3 px-4 rounded-full bg-white group-hover:bg-sage text-forest group-hover:text-alabaster border hairline text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
+          >
+            <span>Book ${service.title}</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </article>
+      `).join('');
+    }
+
+    function filterServices(category) {
+      document.querySelectorAll('.service-filter-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-filter') === category;
+        btn.className = isActive
+          ? 'service-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-forest text-alabaster transition'
+          : 'service-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-alabaster text-forest border hairline hover:bg-sand transition';
+      });
+      renderServices(category);
+    }
+
+    function renderResources() {
+      const grid = document.getElementById('resources-grid');
+      grid.innerHTML = CLINIC_CONFIG.resources.map(res => `
+        <article class="bg-white rounded-[2rem] border hairline p-7 flex flex-col justify-between shadow-card hover:shadow-editorial transition-all">
+          <div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold uppercase tracking-wider text-sage">${res.tag}</span>
+              <span class="text-slateMuted">${res.readTime}</span>
+            </div>
+            <h3 class="font-editorial text-xl text-forest mt-3 leading-snug">${res.title}</h3>
+            <p class="text-sm text-slateMuted mt-2.5 leading-relaxed">${res.summary}</p>
+          </div>
+          <button
+            type="button"
+            onclick="openResourceArticle('${res.id}')"
+            class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-sage transition self-start"
+          >
+            <span>Read Parent Guide</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </article>
+      `).join('');
+    }
+
+    function renderTestimonials() {
+      const grid = document.getElementById('testimonials-grid');
+      grid.innerHTML = CLINIC_CONFIG.testimonials.map(t => `
+        <figure class="bg-alabaster rounded-[2rem] border hairline p-7 flex flex-col justify-between">
+          <blockquote class="font-editorial text-lg text-forest leading-relaxed">
+            ${t.quote}
+          </blockquote>
+          <figcaption class="mt-6 pt-4 border-t hairline">
+            <span class="block text-sm font-semibold text-forest">${t.author}</span>
+            <span class="block text-xs text-slateMuted mt-0.5">${t.detail}</span>
+          </figcaption>
+        </figure>
+      `).join('');
+    }
+
+    function renderFAQs() {
+      const container = document.getElementById('faq-accordion');
+      container.innerHTML = CLINIC_CONFIG.faqs.map((item, index) => `
+        <div class="bg-white rounded-2xl border hairline overflow-hidden">
+          <h3>
+            <button
+              type="button"
+              aria-expanded="${index === 0 ? 'true' : 'false'}"
+              aria-controls="faq-panel-${index}"
+              onclick="toggleFAQ(${index})"
+              class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-sand/40 transition"
+            >
+              <span class="font-editorial text-lg text-forest">${item.q}</span>
+              <span id="faq-icon-${index}" class="w-8 h-8 rounded-full bg-alabaster border hairline flex items-center justify-center text-forest shrink-0 font-bold">
+                ${index === 0 ? '&minus;' : '+'}
+              </span>
+            </button>
+          </h3>
+          <div id="faq-panel-${index}" class="${index === 0 ? '' : 'hidden'} px-6 pb-5 text-sm sm:text-base text-slateMuted leading-relaxed border-t hairline pt-4">
+            ${item.a}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleFAQ(idx) {
+      const panel = document.getElementById(`faq-panel-${idx}`);
+      const icon = document.getElementById(`faq-icon-${idx}`);
+      const btn = panel.previousElementSibling.querySelector('button');
+      const isHidden = panel.classList.contains('hidden');
+
+      panel.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+      icon.innerHTML = isHidden ? '&minus;' : '+';
+    }
+
+    /**
+     * =========================================================================
+     * 3. INTERACTIVE ANIMAL WORLD ("THE WOODLAND FRIENDS") & GENTLE SOUND
+     * =========================================================================
+     */
+    let soundEnabled = false;
+    let audioCtx = null;
+    const metFriends = new Set();
+
+    const MASCOT_LINES = {
+      barnaby: [
+        "\"Thump-thump! Your heart is super strong. Want to listen with my stethoscope?\"",
+        "\"You are doing such a brave job today! High-five with a fuzzy bear paw!\"",
+        "\"Did you know smiling relaxes your shoulders before a check-up? Try a big bear grin!\""
+      ],
+      pip: [
+        "\"Hop, hop! Crunch-crunch! Orange carrots help your eyes sparkle bright!\"",
+        "\"My long bunny ears love listening to gentle stories while we wait!\"",
+        "\"Boing! That was my happiest bunny hop just for you!\""
+      ],
+      ollie: [
+        "\"Hoo-hoo! Deep sleep helps your brain grow strong and ready for tomorrow's adventures.\"",
+        "\"Can you follow my finger with just your eyes without moving your head? Whoo-tastic!\"",
+        "\"Reading one calm story before bed is my favourite nighttime magic.\""
+      ],
+      tilly: [
+        "\"Breathe in slowly through your nose like smelling a warm flower... and blow out gently!\"",
+        "\"There is never any rush here—we take every single step at your pace.\"",
+        "\"You earned a Golden Turtle Shell star for being so calm and curious!\""
+      ]
+    };
+
+    const mascotLineIndex = { barnaby: 0, pip: 0, ollie: 0, tilly: 0 };
+
+    function toggleSoundEffects() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('sound-toggle-btn');
+      const icon = document.getElementById('sound-icon');
+      const label = document.getElementById('sound-label');
+
+      btn.setAttribute('aria-pressed', soundEnabled ? 'true' : 'false');
+      icon.innerHTML = soundEnabled ? '&#128266;' : '&#128263;';
+      label.textContent = soundEnabled ? 'Gentle Sounds: On' : 'Gentle Sounds: Off';
+
+      if (soundEnabled) {
+        playGentleChime([523.25, 659.25]);
+        showToast('Gentle wooden chime sounds enabled.');
+      }
+    }
+
+    function playGentleChime(notes = [523.25, 659.25, 783.99]) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime + i * 0.11);
+          gain.gain.setValueAtTime(0.001, audioCtx.currentTime + i * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.07, audioCtx.currentTime + i * 0.11 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + i * 0.11 + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + i * 0.11);
+          osc.stop(audioCtx.currentTime + i * 0.11 + 0.38);
+        });
+      } catch (e) {
+        // AudioContext gracefully ignored if blocked
+      }
+    }
+
+    function interactWithMascot(name) {
+      // Mark friend met
+      metFriends.add(name);
+      document.getElementById('friends-met-count').textContent = `${metFriends.size} / 4`;
+      const badge = document.getElementById(`badge-${name}`);
+      if (badge) badge.classList.remove('hidden');
+
+      // Rotate friendly dialogue
+      const lines = MASCOT_LINES[name];
+      const speechEl = document.getElementById(`speech-${name}`);
+      speechEl.textContent = lines[mascotLineIndex[name] % lines.length];
+      mascotLineIndex[name]++;
+
+      // Trigger character-specific SVG animation
+      const svg = document.getElementById(`svg-${name}`);
+      svg.classList.remove('animate-hop', 'animate-wave');
+      void svg.offsetWidth; // trigger reflow
+      if (name === 'pip') {
+        svg.classList.add('animate-hop');
+        playGentleChime([587.33, 783.99]);
+      } else if (name === 'barnaby') {
+        const paw = document.getElementById('barnaby-paw');
+        if (paw) {
+          paw.classList.remove('animate-wave');
+          void paw.offsetWidth;
+          paw.classList.add('animate-wave');
+        }
+        playGentleChime([440, 554.37]);
+      } else if (name === 'ollie') {
+        svg.classList.add('animate-hop');
+        playGentleChime([659.25, 523.25]);
+      } else {
+        svg.classList.add('animate-hop');
+        playGentleChime([392.0, 493.88, 587.33]);
+      }
+
+      if (metFriends.size === 4) {
+        showToast('Hooray! You met all 4 Woodland Friends! Ready for the First Visit Storybook?');
+      }
+    }
+
+    function triggerMiniHeartbeat() {
+      const label = document.getElementById('mini-heartbeat-label');
+      label.textContent = '"Lub-dub! Lub-dub! What a healthy, strong rhythm!"';
+      playGentleChime([330, 392]);
+    }
+
+    /**
+     * =========================================================================
+     * 4. SIGNATURE FEATURE: "MY FIRST DOCTOR VISIT" 5-STEP STORYBOOK
+     * =========================================================================
+     */
+    let fvCurrentStep = 1;
+    let fvChildName = "Super Explorer";
+    let fvDiscoveredRoomItems = new Set();
+    let fvCompletedChecks = new Set();
+
+    const FV_STEPS = [
+      "1. Friendly Doctor",
+      "2. Cozy Room",
+      "3. Stethoscope",
+      "4. Gentle Check-Up",
+      "5. Brave Certificate"
+    ];
+
+    function openFirstVisitModal() {
+      fvCurrentStep = 1;
+      document.getElementById('first-visit-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      renderFirstVisitStep();
+    }
+
+    function closeFirstVisitModal() {
+      document.getElementById('first-visit-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function changeFirstVisitStep(delta) {
+      const next = fvCurrentStep + delta;
+      if (next < 1) return;
+      if (next > 5) {
+        closeFirstVisitModal();
+        openBookingModal('Well-Child Visit');
+        return;
+      }
+      fvCurrentStep = next;
+      renderFirstVisitStep();
+    }
+
+    function renderFirstVisitStep() {
+      // Pills
+      const pillsEl = document.getElementById('fv-step-pills');
+      pillsEl.innerHTML = FV_STEPS.map((label, idx) => {
+        const stepNum = idx + 1;
+        const active = stepNum === fvCurrentStep;
+        return `
+          <button
+            type="button"
+            onclick="fvCurrentStep=${stepNum}; renderFirstVisitStep();"
+            class="px-3.5 py-1.5 rounded-full whitespace-nowrap transition ${active ? 'bg-sage text-alabaster' : 'bg-white text-forest/75 border hairline hover:bg-sand'}"
+          >
+            ${label}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('fv-page-indicator').textContent = `Page ${fvCurrentStep} of 5`;
+      document.getElementById('fv-prev-btn').disabled = fvCurrentStep === 1;
+      document.getElementById('fv-prev-btn').classList.toggle('opacity-40', fvCurrentStep === 1);
+      document.getElementById('fv-next-btn').textContent = fvCurrentStep === 5 ? 'Book a Real Visit →' : 'Next Page →';
+
+      const stage = document.getElementById('fv-stage-body');
+
+      if (fvCurrentStep === 1) {
+        stage.innerHTML = `
+          <div class="text-center max-w-xl mx-auto space-y-5">
+            <div class="w-28 h-28 mx-auto rounded-full bg-sage-soft border-2 border-sage/30 flex items-center justify-center">
+              <svg class="w-16 h-16 text-sage" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="22" r="11" stroke="currentColor" stroke-width="2.5"/>
+                <path d="M14 54c0-10 8-16 18-16s18 6 18 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M25 24c2 3 12 3 14 0" stroke="#D96B4F" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="font-editorial text-2xl sm:text-3xl text-forest">Hello! Welcome to Our Clinic</h3>
+            <p class="text-sm sm:text-base text-slateMuted leading-relaxed">
+              Before your visit, you can type your first name below so Barnaby Bear and the doctor know who is exploring today!
+            </p>
+            <div class="max-w-xs mx-auto text-left">
+              <label for="fv-name-input" class="block text-xs font-semibold text-forest mb-1.5">Child's First Name (Optional)</label>
+              <input
+                id="fv-name-input"
+                type="text"
+                value="${fvChildName === 'Super Explorer' ? '' : fvChildName}"
+                placeholder="e.g., Maya or Leo"
+                oninput="fvChildName = this.value.trim() || 'Super Explorer'"
+                class="w-full px-4 py-3 rounded-2xl bg-white border hairline text-sm text-forest"
+              />
+            </div>
+            <div class="p-4 rounded-2xl bg-white border hairline text-xs sm:text-sm text-forest/85">
+              <strong>Remember:</strong> Mom, Dad, or your grown-up stays right beside you the whole time!
+            </div>
+          </div>
+        `;
+      } else if (fvCurrentStep === 2) {
+        const roomItems = [
+          { id: 'table', title: 'Crinkly Paper Bench', desc: 'A clean white paper sheet rolls out just for you—it makes a fun crinkly sound when you sit!' },
+          { id: 'chart', title: 'Giraffe Height Chart', desc: 'We stand tall against the wall to see how many inches you have grown since last time.' },
+          { id: 'lamp', title: 'Warm Cozy Lamp', desc: 'Soft, gentle lighting—no bright, scary hospital glare.' },
+          { id: 'toys', title: 'Woodland Toy Basket', desc: 'Clean books and wooden puzzles waiting while we chat.' }
+        ];
+        stage.innerHTML = `
+          <div class="space-y-5">
+            <div class="text-center max-w-xl mx-auto">
+              <h3 class="font-editorial text-2xl sm:text-3xl text-forest">Explore the Cozy Examination Room</h3>
+              <p class="text-sm text-slateMuted mt-1">Tap each item in the room to discover what it does (${fvDiscoveredRoomItems.size}/4 discovered):</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${roomItems.map(item => {
+                const found = fvDiscoveredRoomItems.has(item.id);
+                return `
+                  <button
+                    type="button"
+                    onclick="fvDiscoveredRoomItems.add('${item.id}'); playGentleChime([523.25, 659.25]); renderFirstVisitStep();"
+                    class="p-5 rounded-2xl text-left border transition ${found ? 'bg-sage-soft border-sage/40' : 'bg-white hairline hover:bg-sand'}"
+                  >
+                    <div class="flex items-center justify-between">
+                      <span class="font-editorial text-lg text-forest">${item.title}</span>
+                      <span class="text-xs font-bold ${found ? 'text-sage-dark' : 'text-terracotta'}">${found ? '✓ Discovered' : 'Tap to inspect'}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slateMuted mt-2 leading-relaxed">
+                      ${found ? item.desc : 'Tap this card to peek closer!'}
+                    </p>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } else if (fvCurrentStep === 3) {
+        stage.innerHTML = `
+          <div class="text-center max-w-xl mx-auto space-y-5">
+            <h3 class="font-editorial text-2xl sm:text-3xl text-forest">Discover the Stethoscope</h3>
+            <p class="text-sm sm:text-base text-slateMuted">
+              The doctor places the smooth silver circle gently on your shirt or back to listen to your heartbeat and deep breaths.
+            </p>
+            <div class="p-6 rounded-3xl bg-white border hairline flex flex-col items-center">
+              <button
+                type="button"
+                onclick="playGentleChime([330, 392, 330, 392]); document.getElementById('fv-steth-msg').textContent = 'Lub-dub! Barnaby Bear says: Your heart sounds super strong, ' + fvChildName + '!';"
+                class="w-28 h-28 rounded-full bg-terracotta-soft border-2 border-terracotta flex items-center justify-center hover:scale-105 transition cursor-pointer"
+              >
+                <svg class="w-14 h-14 text-terracotta animate-heartbeat" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </button>
+              <p id="fv-steth-msg" class="font-editorial text-lg text-forest mt-4">
+                Tap the heart to listen through Barnaby's stethoscope!
+              </p>
+            </div>
+          </div>
+        `;
+      } else if (fvCurrentStep === 4) {
+        const checks = [
+          { id: 'ears', title: 'Tiny Firefly Ear Peek', text: 'A small warm light peeks inside your ears to see if any little ear-bunnies are hiding!' },
+          { id: 'reflex', title: 'Knee Tickle Tap', text: 'A soft rubber tapper gives your knee a tiny tap to see your leg do a mini kick!' },
+          { id: 'belly', title: 'Soft Belly Tickle', text: 'Gentle fingers press lightly on your tummy to make sure your lunch is digesting happily.' }
+        ];
+        stage.innerHTML = `
+          <div class="space-y-5 max-w-xl mx-auto">
+            <div class="text-center">
+              <h3 class="font-editorial text-2xl sm:text-3xl text-forest">What Happens During a Check-Up?</h3>
+              <p class="text-sm text-slateMuted mt-1">Tap each playful mini-check to try it out:</p>
+            </div>
+            <div class="space-y-3">
+              ${checks.map(c => {
+                const done = fvCompletedChecks.has(c.id);
+                return `
+                  <button
+                    type="button"
+                    onclick="fvCompletedChecks.add('${c.id}'); playGentleChime([587.33, 783.99]); renderFirstVisitStep();"
+                    class="w-full p-4 rounded-2xl border text-left transition flex items-start justify-between gap-4 ${done ? 'bg-sage-soft border-sage/40' : 'bg-white hairline hover:bg-sand'}"
+                  >
+                    <div>
+                      <span class="font-editorial text-lg text-forest block">${c.title}</span>
+                      <span class="text-xs sm:text-sm text-slateMuted mt-1 block">${c.text}</span>
+                    </div>
+                    <span class="shrink-0 px-3 py-1 rounded-full text-xs font-semibold ${done ? 'bg-sage text-white' : 'bg-terracotta-soft text-terracotta-dark'}">
+                      ${done ? 'Done ✓' : 'Try It'}
+                    </span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        stage.innerHTML = `
+          <div class="text-center max-w-xl mx-auto space-y-5">
+            <div class="p-7 rounded-[2rem] bg-white border-2 border-gold/60 shadow-card space-y-4">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-[#F6EFE0] text-[#7A5E2E] text-xs font-bold uppercase tracking-widest">
+                Official Woodland Certificate
+              </span>
+              <h3 class="font-editorial text-3xl text-forest">Super Brave Explorer</h3>
+              <p class="text-sm text-slateMuted">Awarded with cheers from Barnaby Bear, Pip, Ollie &amp; Tilly to:</p>
+              <p class="font-editorial text-3xl text-terracotta-dark border-b hairline pb-3 inline-block px-8">
+                ${escapeHtml(fvChildName)}
+              </p>
+              <p class="text-xs text-slateMuted leading-relaxed">
+                For exploring the examination room, learning how gentle check-ups work, and being wonderfully curious!
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="window.print()"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border hairline bg-white hover:bg-sand text-xs font-semibold text-forest transition"
+            >
+              <span>Print / Save Certificate</span>
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 5. ADVANCED 6-STEP APPOINTMENT BOOKING MODAL
+     * =========================================================================
+     */
+    const bookingState = {
+      step: 1,
+      service: "Well-Child Visits",
+      ageGroup: "",
+      date: "",
+      timeSlot: "",
+      parentName: "",
+      childName: "",
+      email: "",
+      phone: "",
+      notes: "",
+      submitted: false
+    };
+
+    const AGE_GROUPS = [
+      "Newborn (0 – 3 Months)",
+      "Infant (3 – 12 Months)",
+      "Toddler (1 – 3 Years)",
+      "Preschool (3 – 5 Years)",
+      "School Age (5 – 12 Years)",
+      "Adolescent (12 – 18 Years)"
+    ];
+
+    const TIME_SLOTS = [
+      "9:00 AM", "9:45 AM", "10:30 AM", "11:15 AM",
+      "1:30 PM", "2:15 PM", "3:00 PM", "4:00 PM"
+    ];
+
+    function openBookingModal(preselectedService = null) {
+      if (preselectedService) {
+        bookingState.service = preselectedService;
+      }
+      bookingState.step = 1;
+      bookingState.submitted = false;
+      document.getElementById('booking-modal').classList.remove('hidden');
+      document.getElementById('booking-progress-wrapper').classList.remove('hidden');
+      document.getElementById('booking-footer-controls').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      renderBookingStep();
+    }
+
+    function closeBookingModal() {
+      document.getElementById('booking-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function prevBookingStep() {
+      if (bookingState.step > 1) {
+        bookingState.step--;
+        renderBookingStep();
+      }
+    }
+
+    function nextBookingStep() {
+      if (!validateCurrentBookingStep()) return;
+
+      if (bookingState.step < 6) {
+        bookingState.step++;
+        renderBookingStep();
+      } else {
+        submitBookingRequest();
+      }
+    }
+
+    function validateCurrentBookingStep() {
+      const errEl = document.getElementById('booking-error-msg');
+      const setErr = (msg) => {
+        if (errEl) {
+          errEl.textContent = msg;
+          errEl.classList.remove('hidden');
+        }
+      };
+
+      if (bookingState.step === 1 && !bookingState.service) {
+        setErr('Please choose an appointment type to continue.');
+        return false;
+      }
+      if (bookingState.step === 2 && !bookingState.ageGroup) {
+        setErr('Please select your child’s age group.');
+        return false;
+      }
+      if (bookingState.step === 3 && !bookingState.date) {
+        setErr('Please choose a preferred date.');
+        return false;
+      }
+      if (bookingState.step === 4 && !bookingState.timeSlot) {
+        setErr('Please select a preferred time window.');
+        return false;
+      }
+      if (bookingState.step === 5) {
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(bookingState.email);
+        if (!bookingState.parentName.trim() || !bookingState.childName.trim() || !emailValid || bookingState.phone.trim().length < 7) {
+          setErr('Please complete Parent Name, Child First Name, a valid Email, and Telephone.');
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function getUpcomingDates() {
+      const dates = [];
+      const today = new Date();
+      for (let i = 1; i <= 14; i++) {
+        const d = new Date(today);
+        d.setDate(today.getDate() + i);
+        if (d.getDay() === 0) continue; // Skip Sundays
+        const iso = d.toISOString().split('T')[0];
+        const label = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        dates.push({ iso, label });
+        if (dates.length === 8) break;
+      }
+      return dates;
+    }
+
+    function renderBookingStep() {
+      const stepTitles = [
+        "Step 1 of 6: Appointment Type",
+        "Step 2 of 6: Child's Age Group",
+        "Step 3 of 6: Preferred Date",
+        "Step 4 of 6: Preferred Time",
+        "Step 5 of 6: Parent Contact Details",
+        "Step 6 of 6: Review & Submit"
+      ];
+      const pct = Math.round((bookingState.step / 6) * 100);
+      document.getElementById('booking-step-label').textContent = stepTitles[bookingState.step - 1];
+      document.getElementById('booking-step-percent').textContent = `${pct}%`;
+      document.getElementById('booking-progress-bar').style.width = `${pct}%`;
+
+      document.getElementById('booking-back-btn').disabled = bookingState.step === 1;
+      document.getElementById('booking-next-btn').textContent = bookingState.step === 6 ? 'Submit Appointment Request' : 'Continue →';
+
+      const body = document.getElementById('booking-step-body');
+      const allVisitTypes = ["New Patient Meet & Greet", ...CLINIC_CONFIG.services.map(s => s.title)];
+
+      if (bookingState.step === 1) {
+        body.innerHTML = `
+          <div class="space-y-4">
+            <p class="text-sm text-slateMuted">What type of visit can we prepare for your family?</p>
+            <p id="booking-error-msg" class="hidden text-xs font-semibold text-terracotta-dark bg-terracotta-soft px-4 py-2.5 rounded-xl"></p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${allVisitTypes.map(type => `
+                <button
+                  type="button"
+                  onclick="bookingState.service='${type.replace(/'/g, "\\'")}'; renderBookingStep();"
+                  class="p-4 rounded-2xl border text-left text-sm font-semibold transition flex items-center justify-between ${bookingState.service === type ? 'bg-sage-soft border-sage text-sage-dark' : 'bg-white hairline text-forest hover:bg-sand'}"
+                >
+                  <span>${type}</span>
+                  <span>${bookingState.service === type ? '✓' : ''}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (bookingState.step === 2) {
+        body.innerHTML = `
+          <div class="space-y-4">
+            <p class="text-sm text-slateMuted">Select your child's current age group so we can allocate the right consultation duration:</p>
+            <p id="booking-error-msg" class="hidden text-xs font-semibold text-terracotta-dark bg-terracotta-soft px-4 py-2.5 rounded-xl"></p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${AGE_GROUPS.map(age => `
+                <button
+                  type="button"
+                  onclick="bookingState.ageGroup='${age}'; renderBookingStep();"
+                  class="p-4 rounded-2xl border text-left text-sm font-semibold transition flex items-center justify-between ${bookingState.ageGroup === age ? 'bg-sage-soft border-sage text-sage-dark' : 'bg-white hairline text-forest hover:bg-sand'}"
+                >
+                  <span>${age}</span>
+                  <span>${bookingState.ageGroup === age ? '✓' : ''}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (bookingState.step === 3) {
+        const dates = getUpcomingDates();
+        body.innerHTML = `
+          <div class="space-y-4">
+            <p class="text-sm text-slateMuted">Choose a preferred upcoming clinic date:</p>
+            <p id="booking-error-msg" class="hidden text-xs font-semibold text-terracotta-dark bg-terracotta-soft px-4 py-2.5 rounded-xl"></p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              ${dates.map(d => `
+                <button
+                  type="button"
+                  onclick="bookingState.date='${d.label} (${d.iso})'; renderBookingStep();"
+                  class="p-3.5 rounded-2xl border text-center text-xs sm:text-sm font-semibold transition ${bookingState.date.includes(d.iso) ? 'bg-sage text-alabaster border-sage' : 'bg-white hairline text-forest hover:bg-sand'}"
+                >
+                  ${d.label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (bookingState.step === 4) {
+        body.innerHTML = `
+          <div class="space-y-4">
+            <p class="text-sm text-slateMuted">Select your preferred time window for <strong>${escapeHtml(bookingState.date)}</strong>:</p>
+            <p id="booking-error-msg" class="hidden text-xs font-semibold text-terracotta-dark bg-terracotta-soft px-4 py-2.5 rounded-xl"></p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              ${TIME_SLOTS.map(slot => `
+                <button
+                  type="button"
+                  onclick="bookingState.timeSlot='${slot}'; renderBookingStep();"
+                  class="py-3.5 px-3 rounded-2xl border text-center text-xs sm:text-sm font-semibold transition ${bookingState.timeSlot === slot ? 'bg-sage text-alabaster border-sage' : 'bg-white hairline text-forest hover:bg-sand'}"
+                >
+                  ${slot}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (bookingState.step === 5) {
+        body.innerHTML = `
+          <div class="space-y-4">
+            <p class="text-sm text-slateMuted">Where should our care coordinator send your scheduling confirmation?</p>
+            <p id="booking-error-msg" class="hidden text-xs font-semibold text-terracotta-dark bg-terracotta-soft px-4 py-2.5 rounded-xl"></p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-forest mb-1">Parent / Guardian Full Name *</label>
+                <input type="text" value="${escapeHtml(bookingState.parentName)}" oninput="bookingState.parentName=this.value" placeholder="Jane Doe" class="w-full px-4 py-3 rounded-2xl bg-white border hairline text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-forest mb-1">Child's First Name *</label>
+                <input type="text" value="${escapeHtml(bookingState.childName)}" oninput="bookingState.childName=this.value" placeholder="Leo" class="w-full px-4 py-3 rounded-2xl bg-white border hairline text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-forest mb-1">Email Address *</label>
+                <input type="email" value="${escapeHtml(bookingState.email)}" oninput="bookingState.email=this.value" placeholder="parent@example.com" class="w-full px-4 py-3 rounded-2xl bg-white border hairline text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-forest mb-1">Mobile / Phone Number *</label>
+                <input type="tel" value="${escapeHtml(bookingState.phone)}" oninput="bookingState.phone=this.value" placeholder="(555) 234-5678" class="w-full px-4 py-3 rounded-2xl bg-white border hairline text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-forest mb-1">Optional Scheduling Note (Non-Urgent Only)</label>
+              <textarea rows="2" oninput="bookingState.notes=this.value" placeholder="e.g., First-time visit, prefers morning nap schedule..." class="w-full px-4 py-2.5 rounded-2xl bg-white border hairline text-sm">${escapeHtml(bookingState.notes)}</textarea>
+              <p class="text-[11px] text-slateMuted mt-1">Privacy note: Please do not submit sensitive medical records or emergency symptoms here.</p>
+            </div>
+          </div>
+        `;
+      } else if (bookingState.step === 6) {
+        body.innerHTML = `
+          <div class="space-y-4">
+            <h3 class="font-editorial text-xl text-forest">Review Your Appointment Request</h3>
+            <div class="bg-white rounded-2xl border hairline p-5 space-y-3 text-sm">
+              <div class="flex justify-between gap-2 pb-2 border-b hairline">
+                <span class="text-slateMuted">Service:</span>
+                <span class="font-semibold text-forest">${escapeHtml(bookingState.service)}</span>
+              </div>
+              <div class="flex justify-between gap-2 pb-2 border-b hairline">
+                <span class="text-slateMuted">Child &amp; Age Group:</span>
+                <span class="font-semibold text-forest">${escapeHtml(bookingState.childName)} (${escapeHtml(bookingState.ageGroup)})</span>
+              </div>
+              <div class="flex justify-between gap-2 pb-2 border-b hairline">
+                <span class="text-slateMuted">Requested Date &amp; Time:</span>
+                <span class="font-semibold text-forest">${escapeHtml(bookingState.date)} at ${escapeHtml(bookingState.timeSlot)}</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-slateMuted">Parent Contact:</span>
+                <span class="font-semibold text-forest text-right">${escapeHtml(bookingState.parentName)} &bull; ${escapeHtml(bookingState.phone)}</span>
+              </div>
+            </div>
+            <p class="text-xs text-slateMuted leading-relaxed">
+              Submitting sends an appointment request to our scheduling team. Our clinic confirms exact time slots via phone or email.
+            </p>
+          </div>
+        `;
+      }
+    }
+
+    function submitBookingRequest() {
+      const nextBtn = document.getElementById('booking-next-btn');
+      nextBtn.disabled = true;
+      nextBtn.textContent = 'Sending Request...';
+
+      setTimeout(() => {
+        nextBtn.disabled = false;
+        document.getElementById('booking-progress-wrapper').classList.add('hidden');
+        document.getElementById('booking-footer-controls').classList.add('hidden');
+
+        const isDemo = CLINIC_CONFIG.bookingIntegration.mode === 'demo';
+        const body = document.getElementById('booking-step-body');
+        body.innerHTML = `
+          <div class="text-center py-4 space-y-5">
+            <div class="w-16 h-16 mx-auto rounded-full bg-sage-soft text-sage flex items-center justify-center">
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="space-y-2">
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-semibold">
+                ${isDemo ? 'Interactive Demo Mode — Connect EHR/Webhook in CLINIC_CONFIG' : 'Request Received'}
+              </span>
+              <h3 class="font-editorial text-2xl sm:text-3xl text-forest">
+                Appointment Request Logged for ${escapeHtml(bookingState.childName)}
+              </h3>
+              <p class="text-sm text-slateMuted max-w-md mx-auto leading-relaxed">
+                Thank you, <strong>${escapeHtml(bookingState.parentName)}</strong>. We have recorded your request for a <strong>${escapeHtml(bookingState.service)}</strong> on <strong>${escapeHtml(bookingState.date)}</strong> around <strong>${escapeHtml(bookingState.timeSlot)}</strong>.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border hairline text-xs text-slateMuted max-w-md mx-auto">
+              <strong>Important Notice:</strong> Because this template is currently running in <em>${isDemo ? 'Demo Preview Mode' : 'Request Mode'}</em>, no live medical slot has been booked yet. In production, connect <code class="text-forest">CLINIC_CONFIG.bookingIntegration</code> to your clinic's scheduling system or webhook.
+            </div>
+            <button
+              type="button"
+              onclick="closeBookingModal()"
+              class="px-7 py-3 rounded-full bg-forest text-alabaster text-sm font-semibold hover:bg-sage-dark transition"
+            >
+              Return to Clinic Website
+            </button>
+          </div>
+        `;
+      }, 450);
+    }
+
+    /**
+     * =========================================================================
+     * 6. RESOURCE READER, LEGAL & COMMERCIAL SETUP GUIDE MODALS
+     * =========================================================================
+     */
+    function openResourceArticle(id) {
+      const article = CLINIC_CONFIG.resources.find(r => r.id === id);
+      if (!article) return;
+
+      document.getElementById('info-modal-eyebrow').textContent = `${article.tag} • ${article.readTime}`;
+      document.getElementById('info-modal-title').textContent = article.title;
+      document.getElementById('info-modal-content').innerHTML = `
+        ${article.body.map(p => `<p>${p}</p>`).join('')}
+        <div class="p-4 rounded-2xl bg-alabaster border hairline text-xs text-forest/80 mt-4">
+          <strong>Medical Review Note:</strong> This article provides general educational information for families and is not a substitute for individualized medical evaluation by your paediatrician.
+        </div>
+      `;
+      document.getElementById('info-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openLegalModal(type) {
+      const eyebrow = document.getElementById('info-modal-eyebrow');
+      const title = document.getElementById('info-modal-title');
+      const content = document.getElementById('info-modal-content');
+
+      if (type === 'privacy') {
+        eyebrow.textContent = 'Patient & Visitor Privacy';
+        title.textContent = 'Privacy Policy Notice';
+        content.innerHTML = `
+          <p><strong>${CLINIC_CONFIG.clinicName}</strong> respects the privacy of every family and child visiting our website.</p>
+          <p>Appointment request forms are intended solely for non-urgent scheduling inquiries. Please avoid submitting sensitive medical histories or emergency symptoms through standard web forms. Clinic owners should ensure their connected booking portal complies with applicable healthcare privacy regulations (such as HIPAA, GDPR, or local health data laws) in their jurisdiction.</p>
+        `;
+      } else if (type === 'accessibility') {
+        eyebrow.textContent = 'Inclusive Digital Experience';
+        title.textContent = 'Accessibility Statement';
+        content.innerHTML = `
+          <p>We are committed to ensuring our digital home is accessible to all parents, caregivers, and children, including visitors using screen readers, keyboard navigation, or reduced-motion settings.</p>
+          <p>Key accessibility features include semantic landmark regions, ARIA modal dialogs, high-contrast typography, touch-friendly controls, and automatic respect for <code class="text-forest">prefers-reduced-motion</code>.</p>
+        `;
+      } else if (type === 'disclaimer') {
+        eyebrow.textContent = 'Clinical Transparency';
+        title.textContent = 'Medical Disclaimer';
+        content.innerHTML = `
+          <p>All educational guides, interactive Kids' Corner stories, and service descriptions on this website are provided for general informational purposes only and do not constitute medical advice, diagnosis, or treatment.</p>
+          <p><strong>Emergencies:</strong> Never disregard professional medical advice or delay seeking care because of something read on this website. In an emergency, call your local emergency number immediately.</p>
+        `;
+      } else if (type === 'agency') {
+        eyebrow.textContent = 'Commercial Clinic Deployment';
+        title.textContent = '5-Minute Clinic Customization Guide';
+        content.innerHTML = `
+          <p>This website is engineered as a turnkey, reusable single-file architecture for independent paediatric practices. To customize for a new clinic, open the file and edit the <code class="font-mono text-forest bg-alabaster px-1.5 py-0.5 rounded">CLINIC_CONFIG</code> object at the top of the <code class="font-mono text-forest">&lt;script&gt;</code> block:</p>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><strong>Brand Identity &amp; Palette:</strong> Update <code class="font-mono text-forest">clinicName</code>, <code class="font-mono text-forest">clinicTagline</code>, and <code class="font-mono text-forest">colors</code>.</li>
+            <li><strong>Lead Physician Profile:</strong> Replace <code class="font-mono text-forest">doctor.name</code>, <code class="font-mono text-forest">doctor.photo</code>, <code class="font-mono text-forest">qualifications</code>, and <code class="font-mono text-forest">bio</code>.</li>
+            <li><strong>Location &amp; Hours:</strong> Enter your verified address, telephone, email, opening hours, and Google Maps link.</li>
+            <li><strong>Booking Integration:</strong> Connect your clinic's scheduling URL or webhook in <code class="font-mono text-forest">bookingIntegration</code>.</li>
+          </ul>
+        `;
+      }
+
+      document.getElementById('info-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeInfoModal() {
+      document.getElementById('info-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    /**
+     * =========================================================================
+     * 7. NAVIGATION DRAWER, TOASTS, ESCAPE KEY & SCROLL REVEAL
+     * =========================================================================
+     */
+    function toggleMobileMenu(open) {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const btn = document.getElementById('mobile-menu-btn');
+      if (open) {
+        drawer.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      } else {
+        drawer.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast-banner');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 4200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Close open modals on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeBookingModal();
+        closeFirstVisitModal();
+        closeInfoModal();
+        toggleMobileMenu(false);
+      }
+    });
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      applyClinicConfig();
+      renderServices('all');
+      renderResources();
+      renderTestimonials();
+      renderFAQs();
+
+      // Scroll-triggered editorial reveals
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.reveal-section').forEach(section => {
+        observer.observe(section);
+      });
+    });
+  </script>
+</body>
+</html>
